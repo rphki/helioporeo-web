@@ -16,6 +16,7 @@ export type MessageKey = keyof typeof en;
 
 const dictionaries = { en, de, fr, es, pt, it, ja, ko, el } satisfies Record<string, Record<MessageKey, string>>;
 export type Lang = keyof typeof dictionaries;
+export const languages = Object.keys(dictionaries) as Lang[];
 
 /** Primary subtag of a BCP 47 tag if it is a supported language ("de-AT" → "de"). */
 function supported(tag: string): Lang | undefined {

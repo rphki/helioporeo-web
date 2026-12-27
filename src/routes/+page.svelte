@@ -6,13 +6,17 @@
   import Board from "#lib/Board.svelte";
   import Controls from "#lib/Controls.svelte";
   import { t } from "#lib/i18n/index.ts";
-  import { exampleGroups, guessHome } from "#lib/places.ts";
+  import { Library } from "#lib/library.svelte.ts";
+  import { keepPlacesOffline } from "#lib/placeData.ts";
   import { HOURS_STEP, Planner } from "#lib/planner.svelte.ts";
   import { registerServiceWorker } from "#lib/serviceWorker.ts";
+  import Settings from "#lib/Settings.svelte";
   import UpdateHint from "#lib/UpdateHint.svelte";
 
-  const planner = new Planner(guessHome());
+  const library = new Library();
+  const planner = new Planner(library);
   let about = $state(false);
+  let settings = $state(false);
 
   /** Works wherever the focus is, so nobody has to find the bars with the Tab key first. */
   function keydown(e: KeyboardEvent) {
@@ -32,6 +36,8 @@
 
   onMount(() => {
     registerServiceWorker();
+    // After everything that the first view needs.
+    const places = setTimeout(keepPlacesOffline, 5000);
     // Wakes up at every full minute. The page may have slept, so the time is always read anew.
     let timer: ReturnType<typeof setTimeout>;
     const tick = () => {
@@ -42,6 +48,7 @@
     tick();
     document.addEventListener("visibilitychange", tick);
     return () => {
+      clearTimeout(places);
       clearTimeout(timer);
       document.removeEventListener("visibilitychange", tick);
     };
@@ -62,14 +69,16 @@
 <main>
   <header>
     <h1><img src={asset("logo.png")} alt="Helioporeo" width="184" height="20" /></h1>
-    <button aria-label={t("about.open")} title={t("about.open")} onclick={() => (about = true)}>?</button>
+    <button class="settings" onclick={() => (settings = true)}>{t("settings.title")}</button>
+    <button class="about" aria-label={t("about.open")} title={t("about.open")} onclick={() => (about = true)}>?</button>
   </header>
-  <Board {planner} groups={exampleGroups} />
+  <Board {planner} {library} />
   <footer>
     <UpdateHint />
     <Controls {planner} />
   </footer>
 </main>
+{#if settings}<Settings {planner} {library} onclose={() => (settings = false)} />{/if}
 {#if about}<About onclose={() => (about = false)} />{/if}
 
 <style>
@@ -85,17 +94,24 @@
   header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 8px;
     margin-bottom: 8px;
     padding: 0 12px;
   }
   h1 {
+    flex: 1;
     margin: 0;
     line-height: 0;
   }
+  h1 img {
+    max-width: 100%;
+    height: auto;
+  }
   header button {
-    width: 44px;
     height: 44px;
+  }
+  .about {
+    width: 44px;
     font-size: 18px;
   }
   footer {
@@ -104,6 +120,8 @@
     bottom: 0;
     margin-top: auto;
     padding: 16px 0 calc(16px + env(safe-area-inset-bottom));
+    /* Places that scroll below fade out. */
+    background: linear-gradient(transparent, var(--bg) 16px);
     pointer-events: none;
   }
   footer > :global(*) {

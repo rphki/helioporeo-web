@@ -12,7 +12,12 @@ browser.
 | `src/lib/Board.svelte` | Home place and groups on a grid, marks across all bars, planning by dragging |
 | `src/lib/Controls.svelte` | Buttons for days and months, slider for the duration |
 | `src/lib/PlaceRow.svelte`, `SunBar.svelte` | One place: flag, date and time, the day as a bar |
-| `src/lib/places.ts`, `zoneCities.json` | Types, example groups, home place guessed from the time zone (data: GeoNames, CC BY 4.0) |
+| `src/lib/library.svelte.ts` | Home place and groups of the user: stored on the device, backup files |
+| `src/lib/places.ts`, `zoneCities.json` | Types, sorting, example groups, home place guessed from the time zone |
+| `src/lib/placeIndex.ts`, `fold.ts` | Search by name and by position in the list of places |
+| `src/lib/placeData.ts`, `places.txt` | Loads that list and keeps it offline (data: GeoNames, CC BY 4.0) |
+| `src/lib/Dialog.svelte` | Frame of all dialogs: `PlaceSearch`, `PlaceInfo`, `GroupEditor`, `Settings`, `About` |
+| `scripts/places.mjs`, `exonyms.json` | Writes `places.txt` and `zoneCities.json` from the GeoNames files |
 | `src/lib/format.ts`, `hours.ts`, `storage.ts` | Date and time in the UI language, phone and office hours, settings on the device |
 | `static/flags.svg` | All flags in one file, written by `npm run flags` |
 | `src/lib/About.svelte`, `Licenses.svelte` | About dialog with the third-party licenses |
@@ -29,5 +34,7 @@ browser.
 - Only `Planner` decides which time is shown. Components read `at`, `end` and `day` from it.
 - The packages never import from `src/`.
 - The base path is set once, in `vite.config.ts`. On a custom domain it becomes `""`.
+- What comes from storage or a file is checked completely before use, see `library.svelte.ts`.
+- The list of places has a cache of its own that outlives new versions, because it has 9 MB (4 MB compressed).
 - Storage and caches belong to the origin, which other apps on `rphki.github.io` share. Names start with
   `helioporeo-`, and the service worker only deletes caches with that prefix.

@@ -1,52 +1,28 @@
 <script lang="ts">
   /** The About dialog. No close button: Esc or a click beside it closes it. */
-  import { onMount } from "svelte";
   import { asset } from "$app/paths";
+  import Dialog from "./Dialog.svelte";
   import { t } from "./i18n/index.ts";
   import Licenses from "./Licenses.svelte";
   import photo from "./photo/raphael-kirchner.webp";
 
   let { onclose }: { onclose: () => void } = $props();
 
-  let dialog: HTMLDialogElement;
+  let dialog = $state<HTMLDialogElement>();
   let licenses = $state(false);
-  let pressedBeside = false;
-
-  /** The backdrop belongs to the dialog, so only the position tells the two apart. */
-  function beside(e: MouseEvent) {
-    const box = dialog.getBoundingClientRect();
-    return e.target === dialog && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom);
-  }
 
   function show(list: boolean) {
     licenses = list;
     // Otherwise a link has the focus, or nothing after a change of the view.
-    dialog.focus();
+    dialog?.focus();
   }
-
-  onMount(() => {
-    dialog.showModal();
-    dialog.focus();
-    // Closing on press would send the click of a touch screen to the view below. Added here because
-    // Safari on iOS needs the listener on the element itself, where Svelte does not put it.
-    dialog.addEventListener("pointerdown", (e) => (pressedBeside = beside(e)));
-    dialog.addEventListener("click", (e) => {
-      if (pressedBeside && beside(e)) dialog.close();
-    });
-  });
 </script>
 
 {#snippet link(url: string, text: string)}
   <a href={url} target="_blank" rel="noopener">{text}</a>
 {/snippet}
 
-<dialog
-  bind:this={dialog}
-  tabindex="-1"
-  class={{ licenses }}
-  aria-label={t("about.open")}
-  {onclose}
->
+<Dialog label={t("about.open")} class={["about", { licenses }]} {onclose} bind:dialog>
   {#if licenses}
     <Licenses onback={() => show(false)} />
   {:else}
@@ -70,36 +46,24 @@
       <p>{t("about.consulting")} <br />{@render link("https://customwebcode.com", "customwebcode.com")}</p>
     </section>
   {/if}
-</dialog>
+</Dialog>
 
 <style>
-  dialog {
+  :global(dialog.about) {
     --round: 84px;
-    box-sizing: border-box;
     width: min(480px, calc(100vw - 32px));
-    max-width: none;
-    max-height: calc(100dvh - 48px);
     padding: 26px 28px 28px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: var(--panel);
-    color: var(--text);
     font-size: 13px;
     line-height: 1.5;
-    overflow: hidden auto;
   }
-  dialog.licenses {
+  :global(dialog.about.licenses) {
     width: min(720px, calc(100vw - 32px));
     height: min(720px, calc(100dvh - 48px));
     padding: 0;
     overflow: hidden;
   }
-  dialog::backdrop {
-    background: rgba(0, 0, 0, 0.5);
-  }
   /* No focus ring in this dialog. */
-  dialog,
-  dialog :global(:focus-visible) {
+  :global(dialog.about :focus-visible) {
     outline: none;
   }
   a:focus-visible,
@@ -162,7 +126,7 @@
   }
   /* Too narrow for the longest line beside the photo: the text flows around it. */
   @media (max-width: 511px) {
-    dialog {
+    :global(dialog.about:not(.licenses)) {
       --round: 76px;
       padding: 18px 16px 20px;
     }

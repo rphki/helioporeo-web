@@ -6,14 +6,13 @@ you see at a glance when people in several time zones are awake and at work.
 **[Open the web app](https://rphki.github.io/helioporeo-web/)**: nothing to install, free, no account. You
 can add it to your home screen, and it works offline.
 
-> **Early stage.** You can plan appointments with your time zone and three groups of example places so far.
-> Places of your own and sharing follow step by step.
+> **Early stage.** You can plan appointments with places and groups of your own. Sharing them follows.
 
 ## Keyboard
 
 | Key | What it does |
 | --- | --- |
-| ← → | Half an hour earlier or later |
+| ← → | One step earlier or later, half or a quarter of an hour |
 | Shift + ← → | Previous or next day |
 | Page ↑ Page ↓ | Previous or next month |
 | + − | Longer or shorter appointment |
@@ -44,6 +43,7 @@ npm run check      # types
 npm test           # calculations
 npm run build      # finished site in build/, with the list of third-party licenses
 npm run preview    # serves the finished site, with offline mode
+npm run places     # updates the list of places, see scripts/places.mjs
 ```
 
 Every push to `main` is checked and published to GitHub Pages.

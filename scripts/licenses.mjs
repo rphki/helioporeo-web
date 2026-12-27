@@ -18,8 +18,8 @@ const CHECKED = { 'suncalc 1.9.0': 'BSD-2-Clause' };
 // Packages that ship without being in the bundle.
 const COPIED = ['node_modules/country-flag-icons']; // static/flags.svg
 const DATA = [{
-  name: 'GeoNames (places in src/lib/zoneCities.json)', version: '', url: 'https://www.geonames.org',
-  license: 'CC-BY-4.0', copyright: 'Data from GeoNames, reduced to a selection of places',
+  name: 'GeoNames (places)', version: '', url: 'https://www.geonames.org',
+  license: 'CC-BY-4.0', copyright: 'Data from GeoNames, reduced to what this app needs',
   text: 'Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/legalcode',
 }];
 

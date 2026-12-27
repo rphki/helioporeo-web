@@ -11,6 +11,9 @@ import { self } from "$app/service-worker";
 // Caches belong to the origin, which other apps may share. Only touch the ones with this prefix.
 const PREFIX = "helioporeo-";
 const CACHE = PREFIX + version;
+// The list of places is large and rarely changes: src/lib/placeData.ts keeps it over all versions.
+const PLACES_CACHE = `${PREFIX}places`;
+const isPlaces = (path: string) => /\/places\.[^/]+\.txt$/.test(path);
 
 /** Resolves a path relative to the base path (the scope of this worker). */
 const url = (path: string) => new URL(path.replace(/^\//, ""), self.registration.scope).href;
@@ -18,7 +21,7 @@ const APP = url("");
 const PRECACHE = [
   // The page itself bypasses the HTTP cache, which may still hold the previous version.
   new Request(APP, { cache: "reload" }),
-  ...immutable.map((f) => url(f.path)),
+  ...immutable.filter((f) => !isPlaces(f.path)).map((f) => url(f.path)),
   ...assets.map((f) => url(f.path)),
   // Written into the finished build by scripts/licenses.mjs.
   url("third-party-licenses.json"),
@@ -41,7 +44,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE && k !== PLACES_CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });

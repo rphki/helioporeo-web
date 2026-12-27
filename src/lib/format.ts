@@ -35,6 +35,19 @@ export function formatOffset(utcMs: number, timeZone: string): string {
 }
 
 const number = new Intl.NumberFormat(locale);
+const degrees = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const countries = new Intl.DisplayNames(locale, { type: "region" });
+
+export const countryName = (code: string) => countries.of(code) ?? code;
+
+/** For example "7 h 45 min". */
+export const formatMinutes = (minutes: number) => `${Math.floor(minutes / 60)}\u00a0h ${minutes % 60}\u00a0min`;
+
+/** For example "52,5°". */
+export const formatDegrees = (value: number) => `${degrees.format(Math.abs(value))}°`;
+
+/** For example "12 km". */
+export const formatDistance = (km: number) => `${number.format(Math.round(km))}\u00a0km`;
 
 /** For example "1,5 h". */
 export const formatHours = (value: number) => `${number.format(value)}\u00a0h`;

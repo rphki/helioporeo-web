@@ -7,26 +7,41 @@
   import { formatDate, formatTime } from "./format.ts";
   import { phoneHours } from "./hours.ts";
   import { t } from "./i18n/index.ts";
+  import GroupEditor from "./GroupEditor.svelte";
+  import type { Library } from "./library.svelte.ts";
   import PlaceRow from "./PlaceRow.svelte";
-  import type { Group, Place } from "./places.ts";
+  import PlaceSearch from "./PlaceSearch.svelte";
+  import { sortPlaces } from "./places.ts";
   import type { Planner } from "./planner.svelte.ts";
   import { load, save } from "./storage.ts";
 
-  let { planner, groups }: { planner: Planner; groups: Group[] } = $props();
+  let { planner, library }: { planner: Planner; library: Library } = $props();
 
   let openId = $state(load("open-group"));
-  const open = $derived(Math.max(0, groups.findIndex((g) => g.id === openId)));
+  const groups = $derived(library.groups);
+  /** Number of the open group, or -1 if there are no groups. */
+  const open = $derived(groups.length ? Math.max(0, groups.findIndex((g) => g.id === openId)) : -1);
+
+  let editing = $state<string | null>(null);
+  const edited = $derived(groups.find((g) => g.id === editing));
+  let changingHome = $state(false);
 
   const home = $derived(planner.home);
   const day = $derived(planner.day);
+  const places = $derived(open < 0 ? [] : sortPlaces(groups[open].places, groups[open].sort, day.start));
   const common = $derived(
-    commonIntervals([home, ...(groups[open]?.places ?? [])].map((place) => phoneHours(day, place.timeZone))),
+    commonIntervals([home, ...places].map((place) => phoneHours(day, place.timeZone))),
   );
   const percent = (utcMs: number) => ((utcMs - day.start) / (day.end - day.start)) * 100;
 
   function show(id: string) {
     openId = id;
     save("open-group", id);
+  }
+
+  function add() {
+    editing = library.addGroup();
+    show(editing);
   }
 
   /** Where a touch began, until it is clear that it does not scroll the page. */
@@ -68,20 +83,22 @@
 <!-- The keyboard is handled for the whole page in +page.svelte. -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="board" onpointerdown={down} onpointermove={move} onpointerup={up} onpointercancel={() => (pending = null)}>
-  <div class="home"><PlaceRow place={home} {planner} /></div>
+  <div class="home"><PlaceRow place={home} {planner} onchange={() => (changingHome = true)} /></div>
   {#each groups as group, i (group.id)}
     <section style:grid-row={i + 2}>
       <h2>
         <button aria-expanded={i === open} onclick={() => show(group.id)}>
           <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" /></svg>
-          {group.name}
+          <span>{group.name || t("group.new")}</span>
         </button>
+        {#if i === open}<button class="edit" onclick={() => (editing = group.id)}>{t("group.edit")}</button>{/if}
       </h2>
       {#if i === open}
-        {#each group.places as place (place)}<PlaceRow {place} {planner} />{/each}
+        {#each places as place (place)}<PlaceRow {place} {planner} />{/each}
       {/if}
     </section>
   {/each}
+  <button class="add" style:grid-row={groups.length + 2} onclick={add}>+ {t("group.add")}</button>
   <!-- From the home place to the end of the open group. -->
   <div class="marks" bind:this={marks} style:grid-row="1 / {open + 3}">
     {#each common as { start, end } (start)}
@@ -104,6 +121,12 @@
     ></div>
   </div>
 </div>
+{#if edited}
+  <GroupEditor group={edited} {library} at={day.start} onclose={() => (editing = null)} />
+{/if}
+{#if changingHome}
+  <PlaceSearch title={t("home.change")} locate onselect={(place) => (library.home = place)} onclose={() => (changingHome = false)} />
+{/if}
 
 <style>
   .board {
@@ -122,21 +145,38 @@
     background: var(--panel);
   }
   h2 {
+    position: relative;
+    z-index: 2;
+    display: flex;
     margin: 0;
     font-size: inherit;
     font-weight: normal;
   }
   h2 button {
-    position: relative;
-    z-index: 2;
     display: flex;
+    flex: 1;
     align-items: center;
     gap: 10px;
-    width: 100%;
+    min-width: 0;
     min-height: 44px;
     padding: 4px 12px;
     background: none;
     text-align: left;
+  }
+  h2 span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  h2 .edit {
+    flex: none;
+    color: var(--accent);
+  }
+  .add {
+    justify-self: start;
+    min-height: 44px;
+    background: none;
+    color: var(--accent);
   }
   h2 svg {
     flex: none;
