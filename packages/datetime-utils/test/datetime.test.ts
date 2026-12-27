@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addDays, buildCalendarEvent, dayWindow, offsetMinutes, utcForLocalTime, zonedParts } from "../src/index.ts";
+import {
+  addDays, buildCalendarEvent, commonIntervals, dailyHours, dayWindow, localDate, offsetMinutes, utcForLocalTime, zonedParts,
+} from "../src/index.ts";
 
 const iso = (utcMs: number) => new Date(utcMs).toISOString().slice(0, 16);
 const hours = (date: string, zone: string) => {
@@ -72,6 +74,37 @@ test("days follow each other without gap or overlap", () => {
       assert.equal(text(last), addDays(date, -1), zone);
     }
   }
+});
+
+test("office hours of another place within the day at home", () => {
+  const show = (window: { start: number; end: number }, zone: string, from: number, to: number) =>
+    dailyHours(window, zone, from, to).map((i) => `${iso(i.start)} ${iso(i.end)}`);
+  const berlin = dayWindow("2027-01-14", "Europe/Berlin");
+  assert.deepEqual(show(berlin, "Europe/Berlin", 9, 17), ["2027-01-14T08:00 2027-01-14T16:00"]);
+  // The evening of the day before and the morning of the same day in New York.
+  assert.deepEqual(show(berlin, "America/New_York", 8, 21), ["2027-01-13T23:00 2027-01-14T02:00", "2027-01-14T13:00 2027-01-14T23:00"]);
+  // 25 hours ahead: home and place are never on the same date for a whole day.
+  assert.deepEqual(show(dayWindow("2027-01-14", "Pacific/Pago_Pago"), "Pacific/Kiritimati", 8, 21), ["2027-01-14T18:00 2027-01-15T07:00"]);
+});
+
+test("hours on a day with a clock change", () => {
+  const [night] = dailyHours(dayWindow("2026-03-29", "Europe/Berlin"), "Europe/Berlin", 0, 6);
+  assert.equal((night!.end - night!.start) / 3_600_000, 5);
+});
+
+test("local date on both sides of the date line", () => {
+  const noon = Date.UTC(2027, 0, 14, 11, 0);
+  assert.equal(localDate(noon, "Pacific/Kiritimati"), "2027-01-15");
+  assert.equal(localDate(noon - 1, "Pacific/Pago_Pago"), "2027-01-13");
+});
+
+test("common intervals", () => {
+  const list = (...pairs: [number, number][]) => pairs.map(([start, end]) => ({ start, end }));
+  assert.deepEqual(commonIntervals([list([0, 10], [20, 30]), list([5, 25])]), list([5, 10], [20, 25]));
+  assert.deepEqual(commonIntervals([list([0, 10]), list([10, 20])]), []);
+  assert.deepEqual(commonIntervals([list([0, 10], [20, 30]), list([5, 25]), list([8, 22])]), list([8, 10], [20, 22]));
+  assert.deepEqual(commonIntervals([list([0, 10]), []]), []);
+  assert.deepEqual(commonIntervals([]), []);
 });
 
 test("calendar file", () => {

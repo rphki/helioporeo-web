@@ -6,8 +6,8 @@ you see at a glance when people in several time zones are awake and at work.
 **[Open the web app](https://rphki.github.io/helioporeo-web/)**: nothing to install, free, no account. You
 can add it to your home screen, and it works offline.
 
-> **Early stage.** The app shows three fixed places so far. Choosing places, planning appointments and
-> sharing them follow step by step.
+> **Early stage.** The app shows your time zone and three groups of example places so far. Planning
+> appointments, places of your own and sharing follow step by step.
 
 ## Packages
 
@@ -19,6 +19,9 @@ The calculations are separate packages without any dependency on the user interf
 | [`suncalc-utils`](packages/suncalc-utils/README.md) | Phases of the sun for any place and any time window |
 
 They are not on npm yet.
+
+Places come from [GeoNames](https://www.geonames.org) (CC BY 4.0), flags from
+[country-flag-icons](https://gitlab.com/catamphetamine/country-flag-icons) (MIT).
 
 ## Development
 

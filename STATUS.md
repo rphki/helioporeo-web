@@ -1,7 +1,7 @@
 ---
 status: aktiv
-notiz: Neubau von Helioporeo als Web-App. Grundgerüst steht, drei feste Orte.
-naechster_schritt: Hauptansicht mit eigenem Ort, Gruppen und gemeinsamen Zeiten
+notiz: Neubau von Helioporeo als Web-App. Hauptansicht mit Beispielgruppen ist online.
+naechster_schritt: Planen mit Nadel, Blättern und Termindauer
 wartet_auf: agent
 stand: 2026-12-27
 ---

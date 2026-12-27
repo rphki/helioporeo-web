@@ -17,6 +17,7 @@
     "dev": "vite dev",
     "build": "vite build && node scripts/licenses.mjs",
     "preview": "vite preview",
+    "flags": "node scripts/flags.mjs",
     "prepare": "svelte-kit sync || echo ''",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && tsc --noEmit -p src/service-worker/tsconfig.json && tsc --noEmit -p packages/tsconfig.json",
     "test": "node --test \"packages/*/test/*.test.ts\" \"scripts/*.test.mjs\""
@@ -27,6 +28,7 @@
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@types/node": "^26.6.12",
     "@types/suncalc": "^1.9.2",
+    "country-flag-icons": "^1.6.20",
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.2",
     "typescript": "~6.0.3",

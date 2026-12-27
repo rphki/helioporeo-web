@@ -9,5 +9,8 @@
   "licenses.back": "戻る",
   "update.available": "新しいバージョンがあります。",
   "update.reload": "再読み込み",
-  "update.dismiss": "後で"
+  "update.dismiss": "後で",
+  "group.latitude": "極夜と赤道",
+  "group.dateLine": "日付変更線付近",
+  "group.offsets": "正時を越えて"
 }

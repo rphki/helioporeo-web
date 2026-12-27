@@ -5,10 +5,14 @@ browser.
 
 | Path | Responsibility |
 | --- | --- |
-| `packages/datetime-utils` | Time zones, day windows, calendar files. No dependencies. |
+| `packages/datetime-utils` | Time zones, day windows, daily hours and what they have in common, calendar files. No dependencies. |
 | `packages/suncalc-utils` | Phases of the sun. Depends on SunCalc 1.9 only. |
-| `src/routes/+page.svelte` | The page: current time and list of places |
-| `src/lib/SunBar.svelte` | One day at one place |
+| `src/routes/+page.svelte` | The page and the current time |
+| `src/lib/Board.svelte` | Home place and groups on a grid, marks across all bars |
+| `src/lib/PlaceRow.svelte`, `SunBar.svelte` | One place: flag, date and time, the day as a bar |
+| `src/lib/places.ts`, `zoneCities.json` | Types, example groups, home place guessed from the time zone (data: GeoNames, CC BY 4.0) |
+| `src/lib/format.ts`, `hours.ts`, `storage.ts` | Date and time in the UI language, phone and office hours, settings on the device |
+| `static/flags.svg` | All flags in one file, written by `npm run flags` |
 | `src/lib/About.svelte`, `Licenses.svelte` | About dialog with the third-party licenses |
 | `src/lib/i18n/` | UI texts in nine languages, `en.json` defines the keys |
 | `src/lib/serviceWorker.ts`, `src/service-worker/` | Offline use and the hint about new versions |
@@ -18,7 +22,7 @@ browser.
 
 - Instants are UTC milliseconds everywhere, calendar dates are strings like `2026-03-29`. `Date` objects
   only appear where a library needs them.
-- The day of the first place defines the window. All bars show the same window, so the same horizontal
+- The day of the home place defines the window. All bars show the same window, so the same horizontal
   position is the same instant everywhere.
 - The packages never import from `src/`.
 - The base path is set once, in `vite.config.ts`. On a custom domain it becomes `""`.

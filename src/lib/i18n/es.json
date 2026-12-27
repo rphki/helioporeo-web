@@ -9,5 +9,8 @@
   "licenses.back": "Atrás",
   "update.available": "Hay una nueva versión disponible.",
   "update.reload": "Recargar",
-  "update.dismiss": "Más tarde"
+  "update.dismiss": "Más tarde",
+  "group.latitude": "Noche polar y ecuador",
+  "group.dateLine": "En la línea de fecha",
+  "group.offsets": "Más allá de las horas completas"
 }

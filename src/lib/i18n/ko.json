@@ -9,5 +9,8 @@
   "licenses.back": "뒤로",
   "update.available": "새 버전이 있습니다.",
   "update.reload": "새로고침",
-  "update.dismiss": "나중에"
+  "update.dismiss": "나중에",
+  "group.latitude": "극야와 적도",
+  "group.dateLine": "날짜 변경선 부근",
+  "group.offsets": "정각을 넘어서"
 }

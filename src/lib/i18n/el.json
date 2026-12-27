@@ -9,5 +9,8 @@
   "licenses.back": "Πίσω",
   "update.available": "Υπάρχει νέα έκδοση.",
   "update.reload": "Επαναφόρτωση",
-  "update.dismiss": "Αργότερα"
+  "update.dismiss": "Αργότερα",
+  "group.latitude": "Πολική νύχτα και ισημερινός",
+  "group.dateLine": "Στη γραμμή αλλαγής ημερομηνίας",
+  "group.offsets": "Πέρα από τις ολόκληρες ώρες"
 }

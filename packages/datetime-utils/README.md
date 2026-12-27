@@ -7,6 +7,9 @@ dayWindow("2026-03-29", "Europe/Berlin");                // { start, end }: a da
 utcForLocalTime("2026-03-29", 14, 30, "Europe/Berlin");  // UTC milliseconds
 zonedParts(Date.now(), "Asia/Kathmandu");                // { year, month, day, hour, minute }
 offsetMinutes(Date.now(), "Asia/Kathmandu");             // 345
+dailyHours(window, "Asia/Tokyo", 9, 17);                 // office hours within a window
+commonIntervals([hoursInBerlin, hoursInTokyo]);          // periods that all have in common
+localDate(Date.now(), "Asia/Tokyo");                     // "2026-12-31"
 addDays("2026-12-31", 1);                                // "2027-01-01"
 buildCalendarEvent({ uid, start, end, title, prodId });  // content of an .ics file
 ```

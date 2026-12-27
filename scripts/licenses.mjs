@@ -15,6 +15,14 @@ const ACCEPTED = ['Apache-2.0', 'MIT', 'ISC', 'BSD-2-Clause', 'BSD-3-Clause', '0
 // Packages without a license field. Checked by hand against the license file of that version.
 const CHECKED = { 'suncalc 1.9.0': 'BSD-2-Clause' };
 
+// Packages that ship without being in the bundle.
+const COPIED = ['node_modules/country-flag-icons']; // static/flags.svg
+const DATA = [{
+  name: 'GeoNames (places in src/lib/zoneCities.json)', version: '', url: 'https://www.geonames.org',
+  license: 'CC-BY-4.0', copyright: 'Data from GeoNames, reduced to a selection of places',
+  text: 'Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/legalcode',
+}];
+
 const read = path => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 const json = path => JSON.parse(read(path));
 
@@ -106,7 +114,7 @@ export function compact(entries) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    const list = compact(json(BUNDLED).map(entry));
+    const list = compact([...[...json(BUNDLED), ...COPIED].map(entry), ...DATA]);
     for (const folder of FOLDERS) writeFileSync(join(folder, 'third-party-licenses.json'), JSON.stringify(list));
     console.log(`Third-party licenses: ${list.packages.length} packages`);
   } catch (error) {
