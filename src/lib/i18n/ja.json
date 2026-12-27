@@ -1,0 +1,13 @@
+{
+  "about.open": "Helioporeoについて",
+  "about.version": "バージョン {version}",
+  "about.built": "AIエージェントで開発しました。その方法を",
+  "about.workshops": "ワークショップで紹介しています：",
+  "about.consulting": "ソフトウェア・AIプロジェクトのコンサルティング：",
+  "licenses.title": "サードパーティのライセンス",
+  "licenses.missing": "一覧は完成したビルドにのみ含まれます。",
+  "licenses.back": "戻る",
+  "update.available": "新しいバージョンがあります。",
+  "update.reload": "再読み込み",
+  "update.dismiss": "後で"
+}

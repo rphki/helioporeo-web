@@ -1,0 +1,13 @@
+{
+  "about.open": "Σχετικά με το Helioporeo",
+  "about.version": "Έκδοση {version}",
+  "about.built": "Δημιουργήθηκε με πράκτορες ΤΝ. Δείχνω πώς γίνεται",
+  "about.workshops": "στα εργαστήριά μου:",
+  "about.consulting": "Συμβουλευτική για έργα λογισμικού και ΤΝ:",
+  "licenses.title": "Άδειες τρίτων",
+  "licenses.missing": "Η λίστα περιλαμβάνεται μόνο σε ολοκληρωμένη έκδοση.",
+  "licenses.back": "Πίσω",
+  "update.available": "Υπάρχει νέα έκδοση.",
+  "update.reload": "Επαναφόρτωση",
+  "update.dismiss": "Αργότερα"
+}

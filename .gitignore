@@ -1,0 +1,13 @@
+.DS_Store
+node_modules
+/build
+/.svelte-kit
+/packages/*/dist
+.env
+.env.*
+!.env.example
+*.timestamp-*
+/test-results
+/.idea/workspace.xml
+/.idea/shelf/
+.claude/settings.local.json

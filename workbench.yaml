@@ -1,0 +1,12 @@
+# How the maintainer's project dashboard shows this repository: IDE, start command, port, links.
+# The app does not use this file. Nothing secret belongs here.
+
+ide: webstorm
+projects:
+  - name: Helioporeo Web
+    page: apps
+    command: npm run dev
+    port: 8105
+    online: https://rphki.github.io
+    links:
+      Web-App: /helioporeo-web/

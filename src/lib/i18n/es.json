@@ -1,0 +1,13 @@
+{
+  "about.open": "Acerca de Helioporeo",
+  "about.version": "Versión {version}",
+  "about.built": "Creado con agentes de IA. Enseño cómo se hace",
+  "about.workshops": "en mis talleres:",
+  "about.consulting": "Consultoría para proyectos de software e IA:",
+  "licenses.title": "Licencias de terceros",
+  "licenses.missing": "La lista solo está incluida en una versión compilada.",
+  "licenses.back": "Atrás",
+  "update.available": "Hay una nueva versión disponible.",
+  "update.reload": "Recargar",
+  "update.dismiss": "Más tarde"
+}

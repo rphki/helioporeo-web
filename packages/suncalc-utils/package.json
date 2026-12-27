@@ -1,0 +1,12 @@
+{
+  "name": "@rphki/suncalc-utils",
+  "version": "0.1.0",
+  "description": "Night, twilight, golden hour and daylight as segments of any time window, for any place on earth.",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": "./src/index.ts",
+  "dependencies": { "suncalc": "^1.9.0" },
+  "devDependencies": { "@types/suncalc": "^1.9.2" }
+}

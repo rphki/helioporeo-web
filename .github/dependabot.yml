@@ -1,0 +1,23 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        patterns: ["*"]
+    ignore:
+      # svelte-check supports TypeScript 7 only experimentally. Update by hand once it is stable.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # Version 2 uses other units. Update by hand, the tests of suncalc-utils tell what changes.
+      - dependency-name: suncalc
+        update-types: ["version-update:semver-major"]
