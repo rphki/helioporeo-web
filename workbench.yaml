@@ -7,6 +7,6 @@ projects:
     page: apps
     command: npm run dev
     port: 8105
-    online: https://rphki.github.io
+    online: https://web.helioporeo.app
     links:
-      Web-App: /helioporeo-web/
+      Web-App: /

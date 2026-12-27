@@ -1,7 +1,7 @@
 # Security policy
 
 Helioporeo runs in the browser. It has no server and no accounts, and places stay on the device.
-Only the current version at <https://rphki.github.io/helioporeo-web/> is supported.
+Only the current version at <https://web.helioporeo.app> is supported.
 
 **Please do not report security vulnerabilities through public GitHub issues.** Open the repository's
 **Security** tab and click **Report a vulnerability**, or

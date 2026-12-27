@@ -32,9 +32,10 @@ export default defineConfig({
     recordPackages(),
     sveltekit({
       preprocess: vitePreprocess(),
-      adapter: adapter({ fallback: "index.html" }),
-      // GitHub Pages serves the app below the name of the repository. A custom domain needs BASE_PATH="".
-      paths: { base: (process.env.BASE_PATH ?? "/helioporeo-web") as "" | `/${string}` },
+      adapter: adapter(),
+      // The finished page finds its files relative to its own address, so one build runs at the root of a
+      // domain and in any folder.
+      paths: { relative: true },
       // Registered by src/lib/serviceWorker.ts.
       serviceWorker: { register: false },
     }),

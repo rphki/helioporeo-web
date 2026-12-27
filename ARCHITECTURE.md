@@ -34,8 +34,9 @@ browser.
   position is the same instant everywhere.
 - Only `Planner` decides which time is shown. Components read `at`, `end` and `day` from it.
 - The packages never import from `src/`.
-- The base path is set once, in `vite.config.ts`. On a custom domain it becomes `""`.
+- No address or folder is hardcoded: the page finds its files relative to itself. Use `asset` and `resolve`
+  from `$app/paths` for every path.
 - What comes from storage or a file is checked completely before use, see `library.svelte.ts`.
 - The list of places has a cache of its own that outlives new versions, because it has 9 MB (4 MB compressed).
-- Storage and caches belong to the origin, which other apps on `rphki.github.io` share. Names start with
+- Storage and caches belong to the origin, which other apps may share, for example on `github.io`. Names start with
   `helioporeo-`, and the service worker only deletes caches with that prefix.

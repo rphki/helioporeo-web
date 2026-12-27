@@ -3,7 +3,7 @@
 A world clock that shows the sun: one bar per place with night, twilight, golden hour and daylight, so
 you see at a glance when people in several time zones are awake and at work.
 
-**[Open the web app](https://rphki.github.io/helioporeo-web/)**: nothing to install, free, no account. You
+**[Open the web app](https://web.helioporeo.app)**: nothing to install, free, no account. You
 can add it to your home screen, and it works offline.
 
 Drag the needle to a time that suits everyone, choose the length and share the appointment as text or as a
@@ -39,7 +39,7 @@ Needs Node.js 22.18 or newer.
 
 ```sh
 npm install
-npm run dev        # http://127.0.0.1:8105/helioporeo-web/
+npm run dev        # http://127.0.0.1:8105
 npm run check      # types
 npm test           # calculations
 npm run build      # finished site in build/, with the list of third-party licenses
@@ -47,7 +47,8 @@ npm run preview    # serves the finished site, with offline mode
 npm run places     # updates the list of places, see scripts/places.mjs
 ```
 
-Every push to `main` is checked and published to GitHub Pages.
+Every push to `main` is checked and published to GitHub Pages. The finished site runs under any address, at
+the root of a domain or in a folder.
 
 ## License
 
