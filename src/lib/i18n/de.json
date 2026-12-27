@@ -36,7 +36,6 @@
   "tip.understood": "Verstanden",
   "group.new": "Neue Gruppe",
   "group.add": "Gruppe hinzufügen",
-  "group.edit": "Bearbeiten",
   "group.editTitle": "Gruppe bearbeiten",
   "group.name": "Name",
   "group.sort": "Sortieren nach",
@@ -133,5 +132,5 @@
   "intro.duration.title": "Dauer wählen und teilen",
   "intro.duration.body": "Ein Termin dauert 1 bis 8 Stunden, zart rot markiert. „{share}“ verschickt ihn mit den Zeiten aller gezeigten Orte, auch als Kalenderdatei.",
   "intro.places.title": "Deine Orte und Gruppen",
-  "intro.places.body": "Der Stift oben ändert deinen eigenen Ort. Mit „{edit}“ füllst du eine Gruppe mit Orten. Tippe auf den Namen eines Ortes, um mehr über ihn zu erfahren."
+  "intro.places.body": "Der Stift oben ändert deinen eigenen Ort, der Stift an einer Gruppe ihre Orte. Das Plus legt eine neue Gruppe an. Tippe auf den Namen eines Ortes, um mehr über ihn zu erfahren."
 }

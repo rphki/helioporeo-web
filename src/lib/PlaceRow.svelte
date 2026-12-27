@@ -8,6 +8,7 @@
   import type { Place } from "./places.ts";
   import type { Planner } from "./planner.svelte.ts";
   import SunBar from "./SunBar.svelte";
+  import Pencil from "./Pencil.svelte";
   import { tip } from "./tips.svelte.ts";
 
   let { place, planner, onchange }: {
@@ -32,7 +33,7 @@
       <button {@attach tip({ id: "place", title: t("place.info"), text: t("tip.place") })} onclick={() => (info = true)}>{place.name}</button>
       {#if onchange}
         <button class="change" aria-label={t("home.change")} {@attach tip({ id: "home", title: t("home.change"), text: t("tip.home") })} onclick={onchange}>
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5l.7-3L11 2.7l2.3 2.3-7.8 7.8z" /></svg>
+          <Pencil />
         </button>
       {/if}
     </span>
@@ -95,14 +96,6 @@
     margin-left: 0;
     padding: 9px 12px;
     color: var(--muted);
-    line-height: 0;
-  }
-  .change svg {
-    width: 14px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linejoin: round;
   }
   .date,
   .offset {

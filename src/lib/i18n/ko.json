@@ -36,7 +36,6 @@
   "tip.understood": "알겠습니다",
   "group.new": "새 그룹",
   "group.add": "그룹 추가",
-  "group.edit": "편집",
   "group.editTitle": "그룹 편집",
   "group.name": "이름",
   "group.sort": "정렬 기준",
@@ -133,5 +132,5 @@
   "intro.duration.title": "소요 시간 선택 및 공유",
   "intro.duration.body": "약속은 1~8시간이며 옅은 빨간색으로 표시됩니다. ‘{share}’로 표시된 모든 장소의 시각과 함께 보내거나 캘린더 파일로 저장할 수 있습니다.",
   "intro.places.title": "내 장소와 그룹",
-  "intro.places.body": "위쪽 연필로 내 장소를 바꿉니다. ‘{edit}’에서 그룹에 장소를 추가합니다. 장소 이름을 탭하면 자세한 정보가 나옵니다."
+  "intro.places.body": "위쪽 연필로 내 장소를, 그룹의 연필로 그 그룹의 장소를 바꿉니다. 더하기로 새 그룹을 추가합니다. 장소 이름을 탭하면 자세한 정보가 나옵니다."
 }

@@ -36,7 +36,6 @@
   "tip.understood": "Compris",
   "group.new": "Nouveau groupe",
   "group.add": "Ajouter un groupe",
-  "group.edit": "Modifier",
   "group.editTitle": "Modifier le groupe",
   "group.name": "Nom",
   "group.sort": "Trier par",
@@ -133,5 +132,5 @@
   "intro.duration.title": "Choisir la durée et partager",
   "intro.duration.body": "Un rendez-vous dure de 1 à 8 heures, marquées en rouge clair. « {share} » l'envoie avec les heures de tous les lieux affichés, aussi en fichier calendrier.",
   "intro.places.title": "Vos lieux et groupes",
-  "intro.places.body": "Le crayon en haut change votre lieu. Avec « {edit} », vous ajoutez des lieux à un groupe. Touchez le nom d'un lieu pour en savoir plus."
+  "intro.places.body": "Le crayon en haut change votre lieu, celui d'un groupe change ses lieux. Le plus ajoute un groupe. Touchez le nom d'un lieu pour en savoir plus."
 }

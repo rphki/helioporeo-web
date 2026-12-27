@@ -36,7 +36,6 @@
   "tip.understood": "Got it",
   "group.new": "New group",
   "group.add": "Add group",
-  "group.edit": "Edit",
   "group.editTitle": "Edit group",
   "group.name": "Name",
   "group.sort": "Sort by",
@@ -133,5 +132,5 @@
   "intro.duration.title": "Set the duration and share",
   "intro.duration.body": "An appointment can last 1 to 8 hours, marked in soft red. “{share}” sends it with the times of all places shown, also as a calendar file.",
   "intro.places.title": "Your places and groups",
-  "intro.places.body": "The pencil at the top changes your own place. With “{edit}” you fill a group with places. Tap the name of a place to learn more about it."
+  "intro.places.body": "The pencil at the top changes your own place, the pencil at a group changes its places. The plus adds a new group. Tap the name of a place to learn more about it."
 }

@@ -36,7 +36,6 @@
   "tip.understood": "Ho capito",
   "group.new": "Nuovo gruppo",
   "group.add": "Aggiungi gruppo",
-  "group.edit": "Modifica",
   "group.editTitle": "Modifica gruppo",
   "group.name": "Nome",
   "group.sort": "Ordina per",
@@ -133,5 +132,5 @@
   "intro.duration.title": "Scegliere la durata e condividere",
   "intro.duration.body": "Un appuntamento dura da 1 a 8 ore, segnate in rosso tenue. «{share}» lo invia con gli orari di tutti i luoghi mostrati, anche come file calendario.",
   "intro.places.title": "I tuoi luoghi e gruppi",
-  "intro.places.body": "La matita in alto cambia il tuo luogo. Con «{edit}» aggiungi luoghi a un gruppo. Tocca il nome di un luogo per saperne di più."
+  "intro.places.body": "La matita in alto cambia il tuo luogo, quella di un gruppo ne cambia i luoghi. Il più aggiunge un gruppo. Tocca il nome di un luogo per saperne di più."
 }

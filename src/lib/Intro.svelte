@@ -99,7 +99,7 @@
       {/if}
     </svg>
     <p>
-      {t(`intro.${step}.body`, { share: t("share.title"), edit: t("group.edit") })}
+      {t(`intro.${step}.body`, { share: t("share.title") })}
     </p>
   {/if}
   <footer>

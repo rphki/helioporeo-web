@@ -36,7 +36,6 @@
   "tip.understood": "Entendi",
   "group.new": "Novo grupo",
   "group.add": "Adicionar grupo",
-  "group.edit": "Editar",
   "group.editTitle": "Editar grupo",
   "group.name": "Nome",
   "group.sort": "Ordenar por",
@@ -133,5 +132,5 @@
   "intro.duration.title": "Escolher a duração e compartilhar",
   "intro.duration.body": "Uma reunião dura de 1 a 8 horas, marcadas em vermelho suave. “{share}” a envia com os horários de todos os locais exibidos, também como arquivo de calendário.",
   "intro.places.title": "Seus locais e grupos",
-  "intro.places.body": "O lápis no topo altera o seu local. Com “{edit}” você adiciona locais a um grupo. Toque no nome de um local para saber mais."
+  "intro.places.body": "O lápis no topo altera o seu local, o de um grupo altera os locais dele. O sinal de mais adiciona um grupo. Toque no nome de um local para saber mais."
 }

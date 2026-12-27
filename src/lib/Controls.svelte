@@ -53,7 +53,10 @@
 {/snippet}
 
 {#if planner.end !== null}
-  <button class="share primary" {@attach tip({ id: "share", title: t("share.title"), text: t("tip.share") })} onclick={onshare}>{t("share.title")}</button>
+  <button class="share" {@attach tip({ id: "share", title: t("share.title"), text: t("tip.share") })} onclick={onshare}>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d={ICONS.share} /></svg>
+    {t("share.title")}
+  </button>
 {/if}
 <div class="controls">
   <div class="buttons">
@@ -99,13 +102,21 @@
     -webkit-touch-callout: none;
   }
   .share {
+    flex-direction: row;
+    gap: 8px;
     width: auto;
     margin: 0 auto 12px;
-    padding: 0 18px;
+    padding: 0 16px;
+    border-color: var(--accent);
+    background: var(--bg);
   }
   svg {
     width: 20px;
     fill: currentColor;
+  }
+  .share svg {
+    width: 18px;
+    fill: var(--accent);
   }
   .open {
     width: auto;

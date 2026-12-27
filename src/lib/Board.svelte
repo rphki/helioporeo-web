@@ -7,8 +7,10 @@
   import { formatDate, formatTime } from "./format.ts";
   import { phoneHours } from "./hours.ts";
   import { t } from "./i18n/index.ts";
+  import { ICONS } from "./icons.ts";
   import GroupEditor from "./GroupEditor.svelte";
   import type { Library } from "./library.svelte.ts";
+  import Pencil from "./Pencil.svelte";
   import PlaceRow from "./PlaceRow.svelte";
   import PlaceSearch from "./PlaceSearch.svelte";
   import { sortPlaces } from "./places.ts";
@@ -135,13 +137,14 @@
           aria-expanded={i === open}
           {@attach i !== open && tip({ id: "group", title: t("tip.group.title"), text: t("tip.group") })}
           onclick={() => library.show(group.id)}>
-          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" /></svg>
+          <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" /></svg>
           <span>{group.name || t("group.new")}</span>
         </button>
         {#if i === open}<button
             class="edit"
+            aria-label={t("group.editTitle")}
             {@attach tip({ id: "edit", title: t("group.editTitle"), text: t("tip.group.edit") })}
-            onclick={() => (editing = group.id)}>{t("group.edit")}</button
+            onclick={() => (editing = group.id)}><Pencil /></button
           >{/if}
       </h2>
       {#if i === open}
@@ -152,8 +155,9 @@
   <button
     class="add"
     style:grid-row={groups.length + 2}
+    aria-label={t("group.add")}
     {@attach tip({ id: "add", title: t("group.add"), text: t("tip.group.add") })}
-    onclick={add}>+ {t("group.add")}</button
+    onclick={add}><svg viewBox="0 0 20 20" aria-hidden="true"><path d={ICONS.add} /></svg></button
   >
   <!-- From the home place to the end of the open group. -->
   <div class="marks" bind:this={marks} style:grid-row="1 / {open + 3}">
@@ -227,17 +231,35 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  /* The pencil follows the name, as at the home place. */
+  h2 [aria-expanded="true"] {
+    flex: 0 1 auto;
+    padding-right: 0;
+  }
   h2 .edit {
     flex: none;
-    color: var(--accent);
+    min-width: 44px;
+    color: var(--muted);
   }
+  /* Its circle is below the arrows of the groups. */
   .add {
     justify-self: start;
-    min-height: 44px;
+    width: 44px;
+    height: 44px;
+    margin-left: -3px;
+    padding: 10px;
     background: none;
-    color: var(--accent);
+    color: var(--muted);
   }
-  h2 svg {
+  .add svg {
+    display: block;
+    fill: currentColor;
+  }
+  .edit:hover,
+  .add:hover {
+    color: var(--text);
+  }
+  .arrow {
     flex: none;
     width: 14px;
     fill: none;
@@ -245,7 +267,7 @@
     stroke-width: 1.5;
     transform: rotate(-90deg);
   }
-  [aria-expanded="true"] svg {
+  [aria-expanded="true"] .arrow {
     transform: none;
   }
   /* As wide as the bars, which have the same padding. The first bar begins below its text. */

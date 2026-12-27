@@ -36,7 +36,6 @@
   "tip.understood": "Entendido",
   "group.new": "Grupo nuevo",
   "group.add": "Añadir grupo",
-  "group.edit": "Editar",
   "group.editTitle": "Editar grupo",
   "group.name": "Nombre",
   "group.sort": "Ordenar por",
@@ -133,5 +132,5 @@
   "intro.duration.title": "Elegir la duración y compartir",
   "intro.duration.body": "Una cita dura de 1 a 8 horas, marcadas en rojo suave. «{share}» la envía con las horas de todos los lugares mostrados, también como archivo de calendario.",
   "intro.places.title": "Tus lugares y grupos",
-  "intro.places.body": "El lápiz de arriba cambia tu lugar. Con «{edit}» añades lugares a un grupo. Toca el nombre de un lugar para saber más."
+  "intro.places.body": "El lápiz de arriba cambia tu lugar, el de un grupo cambia sus lugares. El signo más añade un grupo. Toca el nombre de un lugar para saber más."
 }
