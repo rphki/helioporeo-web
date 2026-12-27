@@ -2,6 +2,7 @@
 :root {
   --bg: #f0f0f0;
   --panel: #dfdfdf;
+  --tip: #ffffff;
   --button: #c8c8c8;
   --border: #c4c4c4;
   --text: #333333;
@@ -20,6 +21,7 @@
   :root {
     --bg: #151515;
     --panel: #252525;
+    --tip: #383838;
     --button: #333333;
     --border: #444444;
     --text: #d0d0d0;

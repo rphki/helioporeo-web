@@ -15,6 +15,8 @@
   import Settings from "#lib/Settings.svelte";
   import ShareAppointment from "#lib/ShareAppointment.svelte";
   import { load, save } from "#lib/storage.ts";
+  import TipCard from "#lib/TipCard.svelte";
+  import { tip, tips } from "#lib/tips.svelte.ts";
   import UpdateHint from "#lib/UpdateHint.svelte";
 
   const library = new Library();
@@ -32,13 +34,16 @@
 
   /** Works wherever the focus is, so nobody has to find the bars with the Tab key first. */
   function keydown(e: KeyboardEvent) {
-    if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector("dialog[open], :popover-open")) return;
+    tips.tabbing = e.key === "Tab";
+    if (e.key === "Escape") tips.close();
+    if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector("dialog[open], [popover=auto]:popover-open")) return;
     if ((e.target as Element).closest("input, textarea, select")) return;
     if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
       const direction = e.key === "ArrowRight" ? 1 : -1;
       if (e.shiftKey) planner.moveDays(direction);
       else planner.moveTime(direction);
-    } else if (e.key === "PageUp" || e.key === "PageDown") planner.moveMonths(e.key === "PageDown" ? 1 : -1);
+    } else if (e.key === "PageUp" || e.key === "<") planner.moveMonths(-1);
+    else if (e.key === "PageDown" || e.key === ">") planner.moveMonths(1);
     else if (e.key === "+") planner.hours += HOURS_STEP;
     else if (e.key === "-") planner.hours -= HOURS_STEP;
     else if (e.key === "Escape") planner.reset();
@@ -76,15 +81,15 @@
   <meta name="description" content="World clock with sun times: see day, night and shared office hours of several places at a glance." />
 </svelte:head>
 
-<svelte:window onkeydown={keydown} />
+<svelte:window onkeydown={keydown} onpointerdown={() => (tips.tabbing = false)} onscroll={tips.close} />
 
 <main>
   <header>
     <h1><img src={asset("logo.png")} alt="Helioporeo" width="184" height="20" /></h1>
-    <button aria-label={t("settings.title")} title={t("settings.title")} onclick={() => (settings = true)}>
+    <button aria-label={t("settings.title")} {@attach tip({ title: t("settings.title"), text: t("tip.settings") })} onclick={() => (settings = true)}>
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d={ICONS.settings} /></svg>
     </button>
-    <button aria-label={t("about.open")} title={t("about.open")} onclick={() => (about = true)}>
+    <button aria-label={t("about.open")} {@attach tip({ title: t("about.open"), text: t("tip.about") })} onclick={() => (about = true)}>
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d={ICONS.about} /></svg>
     </button>
   </header>
@@ -94,6 +99,9 @@
     <Controls {planner} onshare={() => (sharing = true)} />
   </footer>
 </main>
+{#key tips.current}
+  {#if tips.current}<TipCard {...tips.current} />{/if}
+{/key}
 {#if settings}<Settings {planner} {library} onintro={() => (intro = true)} onclose={() => (settings = false)} />{/if}
 {#if sharing}<ShareAppointment {planner} {library} onclose={() => (sharing = false)} />{/if}
 {#if intro}<Intro onclose={closeIntro} />{/if}

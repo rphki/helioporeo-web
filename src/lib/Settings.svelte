@@ -5,6 +5,7 @@
   import { browserLang, chooseLang, chosenLang, langName, languages, t, type Lang, type MessageKey } from "./i18n/index.ts";
   import { download } from "./download.ts";
   import { readBackup, type Backup, type Library } from "./library.svelte.ts";
+  import { tips } from "./tips.svelte.ts";
   import { reportUrl } from "./report.ts";
   import { STEPS, type Planner } from "./planner.svelte.ts";
 
@@ -79,6 +80,9 @@
     >
     <a class="button" href={reportUrl()}>{t("report.open")}</a>
   </div>
+  {#if tips.understood}
+    <div class="buttons"><button onclick={() => (tips.understood = false)}>{t("settings.barHint")}</button></div>
+  {/if}
   {#if !backup}
     <footer><button class="primary" onclick={() => dialog?.close()}>{t("dialog.done")}</button></footer>
   {/if}
@@ -95,6 +99,9 @@
   .buttons {
     display: flex;
     gap: 8px;
+  }
+  .buttons + .buttons {
+    margin-top: 8px;
   }
   .buttons > * {
     flex: 1;

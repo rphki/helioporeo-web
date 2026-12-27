@@ -3,6 +3,7 @@
   import { onMount } from "svelte";
   import { t } from "./i18n/index.ts";
   import { onUpdateReady } from "./serviceWorker.ts";
+  import { tip } from "./tips.svelte.ts";
 
   let reload = $state.raw<(() => void) | null>(null);
 
@@ -14,7 +15,7 @@
     <div class="hint">
       <span>{t("update.available")}</span>
       <button class="primary" onclick={reload}>{t("update.reload")}</button>
-      <button aria-label={t("update.dismiss")} title={t("update.dismiss")} onclick={() => (reload = null)}>×</button>
+      <button aria-label={t("update.dismiss")} {@attach tip({ title: t("update.dismiss") })} onclick={() => (reload = null)}>×</button>
     </div>
   {/if}
 </div>

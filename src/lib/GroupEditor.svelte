@@ -7,6 +7,7 @@
   import type { Library } from "./library.svelte.ts";
   import PlaceSearch from "./PlaceSearch.svelte";
   import { sortPlaces, type Group, type Sort } from "./places.ts";
+  import { tip } from "./tips.svelte.ts";
 
   let { group, library, at, onclose }: {
     group: Group;
@@ -55,7 +56,7 @@
         <span>{place.name}</span>
         <button
           aria-label={t("place.remove", { name: place.name })}
-          title={t("place.remove", { name: place.name })}
+          {@attach tip({ title: t("place.remove", { name: place.name }) })}
           onclick={() => library.changeGroup(group.id, { places: group.places.filter((p) => p !== place) })}>×</button
         >
       </li>

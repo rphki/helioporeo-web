@@ -1,7 +1,13 @@
+<script lang="ts" module>
+  import { t } from "./i18n/index.ts";
+  import { tip, type Tip } from "./tips.svelte.ts";
+
+  export const durationTip = (): Tip => ({ title: t("plan.duration"), text: t("tip.duration"), keys: ["+", "−"] });
+</script>
+
 <script lang="ts">
   /** Slider for the length of the appointment. */
   import { formatHours } from "./format.ts";
-  import { t } from "./i18n/index.ts";
   import { HOURS_STEP, MAX_HOURS, MIN_HOURS, type Planner } from "./planner.svelte.ts";
 
   let { id, planner }: { id: string; planner: Planner } = $props();
@@ -17,7 +23,7 @@
   step={HOURS_STEP}
   value={planner.hours}
   aria-valuetext={formatHours(planner.hours)}
-  title="{t('plan.duration')} (+ −)"
+  {@attach tip(durationTip())}
   oninput={(e) => (planner.hours = e.currentTarget.valueAsNumber)}
 />
 <div aria-hidden="true">
