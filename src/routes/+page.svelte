@@ -6,6 +6,7 @@
   import Board from "#lib/Board.svelte";
   import Controls from "#lib/Controls.svelte";
   import { t } from "#lib/i18n/index.ts";
+  import { ICONS } from "#lib/icons.ts";
   import Intro from "#lib/Intro.svelte";
   import { Library } from "#lib/library.svelte.ts";
   import { keepPlacesOffline } from "#lib/placeData.ts";
@@ -80,8 +81,12 @@
 <main>
   <header>
     <h1><img src={asset("logo.png")} alt="Helioporeo" width="184" height="20" /></h1>
-    <button class="settings" onclick={() => (settings = true)}>{t("settings.title")}</button>
-    <button class="about" aria-label={t("about.open")} title={t("about.open")} onclick={() => (about = true)}>?</button>
+    <button aria-label={t("settings.title")} title={t("settings.title")} onclick={() => (settings = true)}>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d={ICONS.settings} /></svg>
+    </button>
+    <button aria-label={t("about.open")} title={t("about.open")} onclick={() => (about = true)}>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d={ICONS.about} /></svg>
+    </button>
   </header>
   <Board {planner} {library} />
   <footer>
@@ -121,11 +126,15 @@
     height: auto;
   }
   header button {
-    height: 44px;
-  }
-  .about {
     width: 44px;
-    font-size: 18px;
+    height: 44px;
+    padding: 0;
+  }
+  header svg {
+    display: block;
+    width: 22px;
+    margin: auto;
+    fill: currentColor;
   }
   footer {
     position: sticky;
