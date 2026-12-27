@@ -36,14 +36,16 @@
   function keydown(e: KeyboardEvent) {
     tips.tabbing = e.key === "Tab";
     if (e.key === "Escape") tips.close();
-    if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector("dialog[open], [popover=auto]:popover-open")) return;
+    // Alt with an arrow alone belongs to the browser: back and forward.
+    if (e.ctrlKey || e.metaKey || (e.altKey && !e.shiftKey) || document.querySelector("dialog[open], [popover=auto]:popover-open")) return;
     if ((e.target as Element).closest("input, textarea, select")) return;
     if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
       const direction = e.key === "ArrowRight" ? 1 : -1;
-      if (e.shiftKey) planner.moveDays(direction);
+      if (e.altKey) planner.moveMonths(direction);
+      else if (e.shiftKey) planner.moveDays(direction);
       else planner.moveTime(direction);
-    } else if (e.key === "PageUp" || e.key === "<") planner.moveMonths(-1);
-    else if (e.key === "PageDown" || e.key === ">") planner.moveMonths(1);
+    } else if (e.altKey) return;
+    else if (e.key === "PageUp" || e.key === "PageDown") planner.moveMonths(e.key === "PageDown" ? 1 : -1);
     else if (e.key === "+") planner.hours += HOURS_STEP;
     else if (e.key === "-") planner.hours -= HOURS_STEP;
     else if (e.key === "Escape") planner.reset();

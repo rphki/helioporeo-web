@@ -9,7 +9,7 @@
   import { ICONS } from "./icons.ts";
   import { t, type MessageKey } from "./i18n/index.ts";
   import type { Planner } from "./planner.svelte.ts";
-  import { tip } from "./tips.svelte.ts";
+  import { ALT, tip } from "./tips.svelte.ts";
 
   let { planner, onshare }: { planner: Planner; onshare: () => void } = $props();
 
@@ -53,15 +53,15 @@
 {/snippet}
 
 {#if planner.end !== null}
-  <button class="share primary" onclick={onshare}>{t("share.title")}</button>
+  <button class="share primary" {@attach tip({ title: t("share.title"), text: t("tip.share") })} onclick={onshare}>{t("share.title")}</button>
 {/if}
 <div class="controls">
   <div class="buttons">
-    {@render button("nav.previousMonth", "tip.hold", ["<", "Page ↑"], ICONS.previousMonth, () => planner.moveMonths(-1), 300)}
+    {@render button("nav.previousMonth", "tip.hold", [`Shift ${ALT} ←`, "Page ↑"], ICONS.previousMonth, () => planner.moveMonths(-1), 300)}
     {@render button("nav.previousDay", "tip.hold", ["Shift ←"], ICONS.previousDay, () => planner.moveDays(-1), 120)}
     {@render button("nav.now", "tip.now", ["Esc"], ICONS.now, () => planner.reset())}
     {@render button("nav.nextDay", "tip.hold", ["Shift →"], ICONS.nextDay, () => planner.moveDays(1), 120)}
-    {@render button("nav.nextMonth", "tip.hold", [">", "Page ↓"], ICONS.nextMonth, () => planner.moveMonths(1), 300)}
+    {@render button("nav.nextMonth", "tip.hold", [`Shift ${ALT} →`, "Page ↓"], ICONS.nextMonth, () => planner.moveMonths(1), 300)}
     <button class="open" popovertarget="duration" {@attach tip(durationTip())}>
       <span>{t("plan.duration")}</span>
       <strong>{formatHours(planner.hours)}</strong>

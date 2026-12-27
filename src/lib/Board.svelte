@@ -137,18 +137,30 @@
   {#each groups as group, i (group.id)}
     <section style:grid-row={i + 2}>
       <h2>
-        <button aria-expanded={i === open} onclick={() => library.show(group.id)}>
+        <button
+          aria-expanded={i === open}
+          {@attach i !== open && tip({ title: t("tip.group.title"), text: t("tip.group") })}
+          onclick={() => library.show(group.id)}>
           <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" /></svg>
           <span>{group.name || t("group.new")}</span>
         </button>
-        {#if i === open}<button class="edit" onclick={() => (editing = group.id)}>{t("group.edit")}</button>{/if}
+        {#if i === open}<button
+            class="edit"
+            {@attach tip({ title: t("group.editTitle"), text: t("tip.group.edit") })}
+            onclick={() => (editing = group.id)}>{t("group.edit")}</button
+          >{/if}
       </h2>
       {#if i === open}
         {#each places as place (place)}<PlaceRow {place} {planner} />{/each}
       {/if}
     </section>
   {/each}
-  <button class="add" style:grid-row={groups.length + 2} onclick={add}>+ {t("group.add")}</button>
+  <button
+    class="add"
+    style:grid-row={groups.length + 2}
+    {@attach tip({ title: t("group.add"), text: t("tip.group.add") })}
+    onclick={add}>+ {t("group.add")}</button
+  >
   <!-- From the home place to the end of the open group. -->
   <div class="marks" bind:this={marks} style:grid-row="1 / {open + 3}">
     {#each common as { start, end } (start)}

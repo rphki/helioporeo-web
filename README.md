@@ -15,7 +15,7 @@ calendar file with the times of all places. Places, groups and settings stay on 
 | --- | --- |
 | ← → | One step earlier or later, half or a quarter of an hour |
 | Shift + ← → | Previous or next day |
-| < >, Page ↑ Page ↓ | Previous or next month |
+| Shift + Alt (Mac: Option) + ← →, or Page ↑ Page ↓ | Previous or next month |
 | + − | Longer or shorter appointment |
 | Esc | Back to the current time |
 

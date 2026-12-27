@@ -42,7 +42,7 @@
     <p>{@render link("https://github.com/rphki/helioporeo-web", "github.com/rphki/helioporeo-web")}</p>
     <p>
       {@render link(`https://helioporeo.app/${lang}/impressum.html`, t("legal.imprint"))} •
-      {@render link(`https://helioporeo.app/${lang}/privacy.html`, t("legal.privacy"))}
+      {@render link(`https://helioporeo.app/${lang}/privacy-web-app.html`, t("legal.privacy"))}
     </p>
     <section>
       <img class="photo" src={photo} alt="Raphael Kirchner" draggable="false" />

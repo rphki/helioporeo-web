@@ -9,12 +9,17 @@ export type Tip = {
   keys?: string[];
 };
 
+/** What the Alt key is called on this device. */
+export const ALT = /Mac|iP/.test(navigator.platform) ? "Option" : "Alt";
+
 const DELAY_MS = 500;
+/** Wider elements have the tooltip at the mouse instead of the middle. */
+const WIDE_PX = 300;
 /** So soon after another tooltip, the next one opens at once. */
 const WARM_MS = 400;
 
 class Tips {
-  current = $state.raw<{ anchor: Element; tip: Tip } | null>(null);
+  current = $state.raw<{ anchor: Element; tip: Tip; x?: number } | null>(null);
   #understood = $state(load("barHint") === "understood");
   #timer: ReturnType<typeof setTimeout> | undefined;
   #closedAt = -Infinity;
@@ -30,10 +35,10 @@ class Tips {
     save("barHint", value ? "understood" : "");
   }
 
-  open(anchor: Element, tip: Tip) {
+  open(anchor: Element, tip: Tip, x?: number) {
     clearTimeout(this.#timer);
     const warm = this.current !== null || performance.now() - this.#closedAt < WARM_MS;
-    this.#timer = setTimeout(() => (this.current = { anchor, tip }), warm ? 0 : DELAY_MS);
+    this.#timer = setTimeout(() => (this.current = { anchor, tip, x }), warm ? 0 : DELAY_MS);
   }
 
   close = () => {
@@ -49,7 +54,7 @@ export const tips = new Tips();
 export function tip(content: Tip): Attachment<HTMLElement> {
   return (element) => {
     const enter = (e: PointerEvent) => {
-      if (e.pointerType !== "touch" && !e.buttons) tips.open(element, content);
+      if (e.pointerType !== "touch" && !e.buttons) tips.open(element, content, element.offsetWidth > WIDE_PX ? e.clientX : undefined);
     };
     const focus = () => {
       if (tips.tabbing) tips.open(element, content);
