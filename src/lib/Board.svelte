@@ -169,8 +169,8 @@
         <div class="range" style="left: {percent(start)}%; right: {100 - percent(end)}%"></div>
       {/each}
       <div class="end" style:left="{percent(ranges[ranges.length - 1].end)}%"></div>
-      <div class="needle" style:left="{percent(planner.at)}%"></div>
     {/if}
+    <div class="needle" style:left="{percent(planner.at)}%"></div>
     <div
       class="slider"
       role="slider"

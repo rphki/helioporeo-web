@@ -122,7 +122,7 @@
   "intro.next": "Next",
   "intro.colors.title": "What the colours mean",
   "intro.plan.title": "Plan a time",
-  "intro.plan.body": "The red dot shows the current time. Drag it along a bar to plan another one. A red needle then shows the same moment in all places.",
+  "intro.plan.body": "The red needle shows the current time, the same moment in all places. Drag it along a bar to plan another time.",
   "intro.shared.title": "Find a shared time",
   "intro.shared.body": "The green lines show 8 to 21 h, the light part 9 to 17 h. In the highlighted area it is between 8 and 21 h everywhere, a good time for a call.",
   "intro.date.title": "Change the date",

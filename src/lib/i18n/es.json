@@ -122,7 +122,7 @@
   "intro.next": "Siguiente",
   "intro.colors.title": "Qué significan los colores",
   "intro.plan.title": "Planificar una hora",
-  "intro.plan.body": "El punto rojo muestra la hora actual. Arrástralo por una barra para planificar otra. Una aguja roja muestra entonces el mismo momento en todos los lugares.",
+  "intro.plan.body": "La aguja roja muestra la hora actual, el mismo momento en todos los lugares. Arrástrala por la barra para planificar otra hora.",
   "intro.shared.title": "Encontrar una hora común",
   "intro.shared.body": "Las líneas verdes muestran de 8 a 21 h, la parte clara de 9 a 17 h. En la zona destacada son entre las 8 y las 21 h en todas partes, un buen momento para hablar.",
   "intro.date.title": "Cambiar la fecha",

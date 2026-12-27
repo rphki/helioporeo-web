@@ -122,7 +122,7 @@
   "intro.next": "Weiter",
   "intro.colors.title": "Das bedeuten die Farben",
   "intro.plan.title": "Zeit planen",
-  "intro.plan.body": "Der rote Punkt zeigt die aktuelle Zeit. Zieh ihn über den Balken, um eine andere zu planen. Eine rote Nadel zeigt dann denselben Moment an allen Orten.",
+  "intro.plan.body": "Die rote Nadel zeigt die aktuelle Zeit, an allen Orten denselben Moment. Zieh sie über den Balken, um eine andere Zeit zu planen.",
   "intro.shared.title": "Gemeinsame Zeit finden",
   "intro.shared.body": "Die grünen Linien zeigen 8 bis 21 Uhr, der helle Teil 9 bis 17 Uhr. Im hervorgehobenen Bereich ist es überall zwischen 8 und 21 Uhr, also gut für ein Gespräch.",
   "intro.date.title": "Datum wechseln",

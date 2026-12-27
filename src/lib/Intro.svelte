@@ -72,7 +72,10 @@
     <svg class="picture" viewBox="0 0 280 60" aria-hidden="true">
       {#if step === "plan"}
         {@render bar(16, 0)}
-        <circle cx="120" cy="28" r="5" fill="#ff0000" opacity="0.45" />
+        <g opacity="0.45">
+          <path d="M120 4v52" stroke="#ff0000" stroke-width="2" />
+          <circle cx="120" cy="28" r="5" fill="#ff0000" />
+        </g>
         <path d="M132 28h24m-6-5l6 5-6 5" fill="none" stroke="#ff0000" stroke-width="2" />
         <path d="M170 4v52" stroke="#ff0000" stroke-width="2" />
         <circle cx="170" cy="28" r="5" fill="#ff0000" />

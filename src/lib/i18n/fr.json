@@ -122,7 +122,7 @@
   "intro.next": "Suivant",
   "intro.colors.title": "La signification des couleurs",
   "intro.plan.title": "Planifier une heure",
-  "intro.plan.body": "Le point rouge indique l'heure actuelle. Faites-le glisser sur une barre pour en planifier une autre. Une aiguille rouge montre alors le même instant dans tous les lieux.",
+  "intro.plan.body": "L'aiguille rouge montre l'heure actuelle, le même instant dans tous les lieux. Faites-la glisser sur la barre pour planifier une autre heure.",
   "intro.shared.title": "Trouver un créneau commun",
   "intro.shared.body": "Les lignes vertes indiquent 8 h à 21 h, la partie claire 9 h à 17 h. Dans la zone mise en évidence, il est partout entre 8 h et 21 h : un bon moment pour s'appeler.",
   "intro.date.title": "Changer de date",

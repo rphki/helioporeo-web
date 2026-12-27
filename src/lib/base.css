@@ -10,7 +10,7 @@
   --accent: #a84300;
   --on-accent: #ffffff;
   --common: rgba(0, 0, 0, 0.06);
-  --range: rgba(255, 0, 0, 0.12);
+  --range: rgba(255, 0, 0, 0.08);
   color-scheme: light;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   font-size: 15px;
@@ -29,7 +29,7 @@
     --accent: #ff914d;
     --on-accent: #151515;
     --common: rgba(255, 255, 255, 0.12);
-    --range: rgba(255, 70, 70, 0.22);
+    --range: rgba(255, 70, 70, 0.15);
     color-scheme: dark;
   }
 }
