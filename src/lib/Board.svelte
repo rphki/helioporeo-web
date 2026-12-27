@@ -13,14 +13,12 @@
   import PlaceSearch from "./PlaceSearch.svelte";
   import { sortPlaces } from "./places.ts";
   import type { Planner } from "./planner.svelte.ts";
-  import { load, save } from "./storage.ts";
 
   let { planner, library }: { planner: Planner; library: Library } = $props();
 
-  let openId = $state(load("open-group"));
   const groups = $derived(library.groups);
   /** Number of the open group, or -1 if there are no groups. */
-  const open = $derived(groups.length ? Math.max(0, groups.findIndex((g) => g.id === openId)) : -1);
+  const open = $derived(library.open ? groups.indexOf(library.open) : -1);
 
   let editing = $state<string | null>(null);
   const edited = $derived(groups.find((g) => g.id === editing));
@@ -34,14 +32,9 @@
   );
   const percent = (utcMs: number) => ((utcMs - day.start) / (day.end - day.start)) * 100;
 
-  function show(id: string) {
-    openId = id;
-    save("open-group", id);
-  }
-
   function add() {
     editing = library.addGroup();
-    show(editing);
+    library.show(editing);
   }
 
   /** Where a touch began, until it is clear that it does not scroll the page. */
@@ -87,7 +80,7 @@
   {#each groups as group, i (group.id)}
     <section style:grid-row={i + 2}>
       <h2>
-        <button aria-expanded={i === open} onclick={() => show(group.id)}>
+        <button aria-expanded={i === open} onclick={() => library.show(group.id)}>
           <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" /></svg>
           <span>{group.name || t("group.new")}</span>
         </button>

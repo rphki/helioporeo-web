@@ -6,17 +6,28 @@
   import Board from "#lib/Board.svelte";
   import Controls from "#lib/Controls.svelte";
   import { t } from "#lib/i18n/index.ts";
+  import Intro from "#lib/Intro.svelte";
   import { Library } from "#lib/library.svelte.ts";
   import { keepPlacesOffline } from "#lib/placeData.ts";
   import { HOURS_STEP, Planner } from "#lib/planner.svelte.ts";
   import { registerServiceWorker } from "#lib/serviceWorker.ts";
   import Settings from "#lib/Settings.svelte";
+  import ShareAppointment from "#lib/ShareAppointment.svelte";
+  import { load, save } from "#lib/storage.ts";
   import UpdateHint from "#lib/UpdateHint.svelte";
 
   const library = new Library();
   const planner = new Planner(library);
   let about = $state(false);
   let settings = $state(false);
+  let sharing = $state(false);
+  // Shown at the first start, and later from the settings.
+  let intro = $state(load("intro") !== "seen");
+
+  function closeIntro() {
+    intro = false;
+    save("intro", "seen");
+  }
 
   /** Works wherever the focus is, so nobody has to find the bars with the Tab key first. */
   function keydown(e: KeyboardEvent) {
@@ -75,10 +86,12 @@
   <Board {planner} {library} />
   <footer>
     <UpdateHint />
-    <Controls {planner} />
+    <Controls {planner} onshare={() => (sharing = true)} />
   </footer>
 </main>
-{#if settings}<Settings {planner} {library} onclose={() => (settings = false)} />{/if}
+{#if settings}<Settings {planner} {library} onintro={() => (intro = true)} onclose={() => (settings = false)} />{/if}
+{#if sharing}<ShareAppointment {planner} {library} onclose={() => (sharing = false)} />{/if}
+{#if intro}<Intro onclose={closeIntro} />{/if}
 {#if about}<About onclose={() => (about = false)} />{/if}
 
 <style>

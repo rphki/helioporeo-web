@@ -6,7 +6,8 @@ you see at a glance when people in several time zones are awake and at work.
 **[Open the web app](https://rphki.github.io/helioporeo-web/)**: nothing to install, free, no account. You
 can add it to your home screen, and it works offline.
 
-> **Early stage.** You can plan appointments with places and groups of your own. Sharing them follows.
+Drag the needle to a time that suits everyone, choose the length and share the appointment as text or as a
+calendar file with the times of all places. Places, groups and settings stay on your device.
 
 ## Keyboard
 

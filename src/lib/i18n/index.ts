@@ -2,6 +2,7 @@
  * UI texts. `en.json` is the base language and defines the keys, every other dictionary must have
  * the same ones. `{name}` is a placeholder filled by `t()`.
  */
+import { load, save } from "../storage.ts";
 import de from "./de.json";
 import el from "./el.json";
 import en from "./en.json";
@@ -24,9 +25,26 @@ function supported(tag: string): Lang | undefined {
   return primary in dictionaries ? (primary as Lang) : undefined;
 }
 
+/** The language that the user chose, or null for the one of the browser. */
+export const chosenLang: Lang | null = supported(load("language") ?? "") ?? null;
+
+export const browserLang: Lang = navigator.languages.map(supported).find((l) => l !== undefined) ?? "en";
+
 /** Picked once, before the first render. */
-export const lang: Lang = navigator.languages.map(supported).find((l) => l !== undefined) ?? "en";
+export const lang: Lang = chosenLang ?? browserLang;
 document.documentElement.lang = lang;
+
+/** Changes the language for the next start and starts the app again. */
+export function chooseLang(choice: Lang | null) {
+  save("language", choice ?? "");
+  location.reload();
+}
+
+/** The name of a language in that language. */
+export function langName(l: Lang): string {
+  const name = new Intl.DisplayNames(l, { type: "language" }).of(l) ?? l;
+  return name.charAt(0).toLocaleUpperCase(l) + name.slice(1);
+}
 
 /** Translated text for `key`, with `{name}` placeholders filled from `params`. */
 export function t(key: MessageKey, params: Record<string, string | number> = {}): string {

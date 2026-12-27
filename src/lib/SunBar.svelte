@@ -4,22 +4,12 @@
    * and office hours along the lower edge.
    */
   import type { Interval } from "@rphki/datetime-utils";
-  import { sunSegments, type SunPhase } from "@rphki/suncalc-utils";
+  import { sunSegments } from "@rphki/suncalc-utils";
+  import { COLORS } from "./colors.ts";
   import { officeHours, phoneHours } from "./hours.ts";
   import type { Place } from "./places.ts";
 
   let { place, day, at }: { place: Place; day: Interval; at: number } = $props();
-
-  const COLORS: Record<SunPhase, string> = {
-    night: "#000000",
-    astronomicalTwilight: "#01019e",
-    nauticalTwilight: "#0000ff",
-    civilTwilight: "#74cced",
-    sunrise: "#ff5500",
-    sunset: "#ff5500",
-    goldenHour: "#ffa500",
-    day: "#e0d000",
-  };
 
   const percent = (utcMs: number) => ((utcMs - day.start) / (day.end - day.start)) * 100;
   const position = ({ start, end }: Interval) => `left: ${percent(start)}%; right: ${100 - percent(end)}%`;

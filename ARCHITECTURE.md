@@ -12,16 +12,17 @@ browser.
 | `src/lib/Board.svelte` | Home place and groups on a grid, marks across all bars, planning by dragging |
 | `src/lib/Controls.svelte` | Buttons for days and months, slider for the duration |
 | `src/lib/PlaceRow.svelte`, `SunBar.svelte` | One place: flag, date and time, the day as a bar |
+| `src/lib/ShareAppointment.svelte`, `appointment.ts` | Text and calendar file of an appointment, sending them |
 | `src/lib/library.svelte.ts` | Home place and groups of the user: stored on the device, backup files |
 | `src/lib/places.ts`, `zoneCities.json` | Types, sorting, example groups, home place guessed from the time zone |
 | `src/lib/placeIndex.ts`, `fold.ts` | Search by name and by position in the list of places |
 | `src/lib/placeData.ts`, `places.txt` | Loads that list and keeps it offline (data: GeoNames, CC BY 4.0) |
-| `src/lib/Dialog.svelte` | Frame of all dialogs: `PlaceSearch`, `PlaceInfo`, `GroupEditor`, `Settings`, `About` |
+| `src/lib/Dialog.svelte` | Frame of all dialogs: `PlaceSearch`, `PlaceInfo`, `GroupEditor`, `ShareAppointment`, `Settings`, `Intro`, `About` |
 | `scripts/places.mjs`, `exonyms.json` | Writes `places.txt` and `zoneCities.json` from the GeoNames files |
 | `src/lib/format.ts`, `hours.ts`, `storage.ts` | Date and time in the UI language, phone and office hours, settings on the device |
 | `static/flags.svg` | All flags in one file, written by `npm run flags` |
 | `src/lib/About.svelte`, `Licenses.svelte` | About dialog with the third-party licenses |
-| `src/lib/i18n/` | UI texts in nine languages, `en.json` defines the keys |
+| `src/lib/i18n/` | UI texts in nine languages, `en.json` defines the keys. The language of the browser, or the one chosen in the settings |
 | `src/lib/serviceWorker.ts`, `src/service-worker/` | Offline use and the hint about new versions |
 | `scripts/licenses.mjs` | Adds the third-party licenses to the build, stops at unapproved ones |
 

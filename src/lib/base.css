@@ -34,13 +34,22 @@
 body {
   margin: 0;
 }
-button {
+button,
+a.button {
+  box-sizing: border-box;
   padding: 6px 14px;
   border: 1px solid transparent;
   border-radius: 10px;
   font: inherit;
   color: var(--text);
   background: var(--button);
+}
+a.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
 }
 button.primary {
   color: var(--on-accent);

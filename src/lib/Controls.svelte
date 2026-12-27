@@ -4,11 +4,13 @@
    * opens above the buttons, on large ones it is always there.
    */
   import { onDestroy } from "svelte";
+  import DurationSlider from "./DurationSlider.svelte";
   import { formatHours } from "./format.ts";
+  import { ICONS } from "./icons.ts";
   import { t, type MessageKey } from "./i18n/index.ts";
-  import { HOURS_STEP, MAX_HOURS, MIN_HOURS, type Planner } from "./planner.svelte.ts";
+  import type { Planner } from "./planner.svelte.ts";
 
-  let { planner }: { planner: Planner } = $props();
+  let { planner, onshare }: { planner: Planner; onshare: () => void } = $props();
 
   let timer: ReturnType<typeof setTimeout> | undefined;
   let held = false;
@@ -28,8 +30,6 @@
     clearTimeout(timer);
   }
   onDestroy(release);
-
-  const ticks = Array.from({ length: MAX_HOURS - MIN_HOURS + 1 }, (_, i) => MIN_HOURS + i);
 </script>
 
 {#snippet button(label: MessageKey, keys: string, path: string, step: () => void, interval?: number)}
@@ -51,18 +51,21 @@
   </button>
 {/snippet}
 
+{#if planner.end !== null}
+  <button class="share primary" onclick={onshare}>{t("share.title")}</button>
+{/if}
 <div class="controls">
   <div class="buttons">
-    {@render button("nav.previousMonth", "Page ↑", "M10 4v12L2 10zM18 4v12l-8-6z", () => planner.moveMonths(-1), 300)}
-    {@render button("nav.previousDay", "Shift ←", "M15 3v14L4 10z", () => planner.moveDays(-1), 120)}
+    {@render button("nav.previousMonth", "Page ↑", ICONS.previousMonth, () => planner.moveMonths(-1), 300)}
+    {@render button("nav.previousDay", "Shift ←", ICONS.previousDay, () => planner.moveDays(-1), 120)}
     {@render button(
       "nav.now",
       "Esc",
-      "M10 1.9a8.1 8.1 0 1 0 0 16.2 8.1 8.1 0 0 0 0-16.2zm0 1.7a6.4 6.4 0 1 1 0 12.8 6.4 6.4 0 0 1 0-12.8zM10 6a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
+      ICONS.now,
       () => planner.reset(),
     )}
-    {@render button("nav.nextDay", "Shift →", "M5 3v14l11-7z", () => planner.moveDays(1), 120)}
-    {@render button("nav.nextMonth", "Page ↓", "M10 4v12l8-6zM2 4v12l8-6z", () => planner.moveMonths(1), 300)}
+    {@render button("nav.nextDay", "Shift →", ICONS.nextDay, () => planner.moveDays(1), 120)}
+    {@render button("nav.nextMonth", "Page ↓", ICONS.nextMonth, () => planner.moveMonths(1), 300)}
     <button class="open" popovertarget="duration">
       <span>{t("plan.duration")}</span>
       <strong>{formatHours(planner.hours)}</strong>
@@ -71,22 +74,7 @@
   <!-- A popover closes by itself with Esc or a tap beside it. -->
   <div class="duration" id="duration" popover="auto">
     <label for="hours">{t("plan.duration")}</label>
-    <div class="slider">
-      <input
-        id="hours"
-        type="range"
-        min={MIN_HOURS}
-        max={MAX_HOURS}
-        step={HOURS_STEP}
-        value={planner.hours}
-        aria-valuetext={formatHours(planner.hours)}
-        title="{t('plan.duration')} (+ −)"
-        oninput={(e) => (planner.hours = e.currentTarget.valueAsNumber)}
-      />
-      <div class="ticks" aria-hidden="true">
-        {#each ticks as tick (tick)}<span>{tick}</span>{/each}
-      </div>
-    </div>
+    <div class="slider"><DurationSlider id="hours" {planner} /></div>
     <strong>{formatHours(planner.hours)}</strong>
   </div>
 </div>
@@ -114,6 +102,11 @@
     -webkit-user-select: none;
     -webkit-touch-callout: none;
   }
+  .share {
+    width: auto;
+    margin: 0 auto 12px;
+    padding: 0 18px;
+  }
   svg {
     width: 20px;
     fill: currentColor;
@@ -129,25 +122,6 @@
   }
   .duration strong {
     font-variant-numeric: tabular-nums;
-  }
-  input {
-    display: block;
-    width: 100%;
-    height: 32px;
-    margin: 0;
-    accent-color: #ff0000;
-    outline-offset: -4px;
-  }
-  /* The middle of each number is below the position of the thumb, which is 16 px wide. */
-  .ticks {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .ticks span {
-    width: 16px;
-    text-align: center;
   }
   @media (max-width: 899px) {
     .duration {

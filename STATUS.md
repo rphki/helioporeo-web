@@ -1,7 +1,7 @@
 ---
 status: aktiv
-notiz: Neubau von Helioporeo als Web-App. Planen von Terminen mit eigenen Orten und Gruppen ist online.
-naechster_schritt: Termin teilen, Sprachwahl und Einführung
+notiz: Neubau von Helioporeo als Web-App. Alle Funktionen der bisherigen App sind online.
+naechster_schritt: Test auf echten Geräten, danach web.helioporeo.app
 wartet_auf: agent
 stand: 2026-12-27
 ---

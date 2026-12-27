@@ -1,12 +1,14 @@
 <script lang="ts">
-  /** Dialog with the steps of the needle and the backup of places and groups. */
+  /** Dialog with settings, the backup of places and groups, help and legal links. */
   import Choice from "./Choice.svelte";
   import Dialog from "./Dialog.svelte";
-  import { t, type MessageKey } from "./i18n/index.ts";
+  import { browserLang, chooseLang, chosenLang, lang, langName, languages, t, type Lang, type MessageKey } from "./i18n/index.ts";
+  import { download } from "./download.ts";
   import { readBackup, type Backup, type Library } from "./library.svelte.ts";
+  import { reportUrl } from "./report.ts";
   import { STEPS, type Planner } from "./planner.svelte.ts";
 
-  let { planner, library, onclose }: { planner: Planner; library: Library; onclose: () => void } = $props();
+  let { planner, library, onintro, onclose }: { planner: Planner; library: Library; onintro: () => void; onclose: () => void } = $props();
 
   let dialog = $state<HTMLDialogElement>();
   let files: HTMLInputElement;
@@ -19,13 +21,14 @@
     { value: STEPS[1] as number, label: t("settings.quarterHours") },
   ];
 
+  const LEGAL: [page: string, label: MessageKey][] = [
+    ["impressum", "legal.imprint"],
+    ["privacy", "legal.privacy"],
+    ["terms", "legal.terms"],
+  ];
+
   function saveFile() {
-    const url = URL.createObjectURL(new Blob([library.backup()], { type: "application/json" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `helioporeo-${planner.today}.json`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    download(new File([library.backup()], `helioporeo-${planner.today}.json`, { type: "application/json" }));
   }
 
   async function openFile() {
@@ -46,6 +49,14 @@
 <Dialog label={t("settings.title")} {onclose} bind:dialog>
   <h2>{t("settings.title")}</h2>
   <Choice label={t("settings.steps")} options={steps} value={planner.stepMinutes} onchange={(value) => (planner.stepMinutes = value)} />
+  <h3><label for="language">{t("settings.language")}</label></h3>
+  <div class="select">
+    <select id="language" value={chosenLang ?? ""} onchange={(e) => chooseLang((e.currentTarget.value || null) as Lang | null)}>
+      <option value="">{t("settings.automatic")} ({langName(browserLang)})</option>
+      {#each languages as l (l)}<option value={l} lang={l}>{langName(l)}</option>{/each}
+    </select>
+    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" /></svg>
+  </div>
   <h3>{t("backup.title")}</h3>
   {#if backup}
     <p>
@@ -64,6 +75,21 @@
   {/if}
   <p role="status">{message ? t(message) : ""}</p>
   <input bind:this={files} type="file" accept=".json,application/json" hidden onchange={openFile} />
+  <h3>{t("settings.help")}</h3>
+  <div class="buttons">
+    <button
+      onclick={() => {
+        dialog?.close();
+        onintro();
+      }}>{t("settings.intro")}</button
+    >
+    <a class="button" href={reportUrl()}>{t("report.open")}</a>
+  </div>
+  <p class="legal">
+    {#each LEGAL as [page, label] (page)}
+      <a href="https://helioporeo.app/{lang}/{page}.html" target="_blank" rel="noopener">{t(label)}</a>
+    {/each}
+  </p>
   {#if !backup}
     <footer><button class="primary" onclick={() => dialog?.close()}>{t("dialog.done")}</button></footer>
   {/if}
@@ -81,8 +107,44 @@
     display: flex;
     gap: 8px;
   }
-  .buttons button {
+  .buttons > * {
     flex: 1;
     min-height: 44px;
+  }
+  .select {
+    position: relative;
+  }
+  select {
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    padding: 0 40px 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--text);
+    background: var(--bg);
+  }
+  .select svg {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    width: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    pointer-events: none;
+  }
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+    margin: 8px 0 0;
+  }
+  .legal a {
+    padding: 8px 0;
+    color: var(--accent);
+    text-underline-offset: 3px;
   }
 </style>

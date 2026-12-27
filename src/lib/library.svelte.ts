@@ -78,6 +78,18 @@ export class Library {
     save("groups", JSON.stringify(groups));
   }
 
+  #openId = $state(load("open-group"));
+
+  /** The group whose places are shown. Exactly one is open, if there is any. */
+  get open(): Group | undefined {
+    return this.#groups.find((g) => g.id === this.#openId) ?? this.#groups[0];
+  }
+
+  show(id: string) {
+    this.#openId = id;
+    save("open-group", id);
+  }
+
   /** Adds an empty group and returns its id. */
   addGroup(): string {
     const id = crypto.randomUUID();
