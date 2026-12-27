@@ -95,6 +95,7 @@
   "share.copied": "Texto copiado.",
   "share.copyFailed": "Aquí no se puede copiar. Selecciona el texto y cópialo tú.",
   "share.mailCopied": "El texto es demasiado largo para un enlace y se ha copiado. Pégalo en el correo.",
+  "share.mailFile": "El archivo de calendario se ha guardado. Adjúntalo al correo.",
   "share.past": "Esta cita empieza en el pasado y no se puede compartir.",
   "settings.language": "Idioma",
   "settings.automatic": "Automático",

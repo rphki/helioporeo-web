@@ -95,6 +95,7 @@
   "share.copied": "Text copied.",
   "share.copyFailed": "Copying is not possible here. Please select the text and copy it yourself.",
   "share.mailCopied": "The text is too long for a link, so it was copied. Please paste it into the email.",
+  "share.mailFile": "The calendar file was saved. Please attach it to the email.",
   "share.past": "This appointment starts in the past and cannot be shared.",
   "settings.language": "Language",
   "settings.automatic": "Automatic",

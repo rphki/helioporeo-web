@@ -95,6 +95,7 @@
   "share.copied": "Text kopiert.",
   "share.copyFailed": "Kopieren geht hier nicht. Bitte markiere den Text und kopiere ihn selbst.",
   "share.mailCopied": "Der Text ist zu lang für einen Link und wurde kopiert. Bitte füge ihn in die E-Mail ein.",
+  "share.mailFile": "Die Kalenderdatei wurde gespeichert. Bitte häng sie an die E-Mail an.",
   "share.past": "Dieser Termin beginnt in der Vergangenheit und kann nicht geteilt werden.",
   "settings.language": "Sprache",
   "settings.automatic": "Automatisch",

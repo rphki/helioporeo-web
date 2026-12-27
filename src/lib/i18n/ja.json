@@ -95,6 +95,7 @@
   "share.copied": "コピーしました。",
   "share.copyFailed": "ここではコピーできません。テキストを選択してコピーしてください。",
   "share.mailCopied": "テキストがリンクには長すぎるため、コピーしました。メールに貼り付けてください。",
+  "share.mailFile": "カレンダーファイルを保存しました。メールに添付してください。",
   "share.past": "この予定の開始時刻は過去のため、共有できません。",
   "settings.language": "言語",
   "settings.automatic": "自動",

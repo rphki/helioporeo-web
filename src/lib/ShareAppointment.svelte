@@ -16,7 +16,7 @@
   const MAX_LINK = 2000;
 
   let title = $state("");
-  let message = $state<MessageKey | null>(null);
+  let messages = $state<MessageKey[]>([]);
   let dialog = $state<HTMLDialogElement>();
 
   const appointment = $derived({
@@ -32,36 +32,39 @@
   });
   const text = $derived(appointmentText(appointment));
   const past = $derived(planner.at <= planner.now);
-  // Many desktop browsers cannot share, and some can but no calendar files.
-  const shareable = $derived.by(() => {
-    const files = [appointmentFile(appointment)];
-    if (navigator.canShare?.({ files })) return { files, title: appointment.title, text };
-    return navigator.canShare?.({ text }) ? { title: appointment.title, text } : null;
-  });
+  /**
+   * Phones offer their apps for a text. Not for the calendar file: Chrome refuses the type, although
+   * canShare() allows it. Computers have the other buttons.
+   */
+  const shareable = matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ text: "Helioporeo" });
 
   async function copy(done: MessageKey) {
     try {
       await navigator.clipboard.writeText(text);
-      message = done;
+      messages = [done];
     } catch {
-      message = "share.copyFailed";
+      messages = ["share.copyFailed"];
     }
   }
 
+  /** A link cannot attach files to an email. So the calendar file is saved, for the user to attach it. */
   async function mail() {
     const link = `mailto:?subject=${encodeURIComponent(appointment.title)}`;
     const full = `${link}&body=${encodeURIComponent(text)}`;
-    message = null;
+    messages = [];
     if (full.length > MAX_LINK) await copy("share.mailCopied");
+    download(appointmentFile(appointment));
+    messages.push("share.mailFile");
     location.href = full.length > MAX_LINK ? link : full;
   }
 
   async function share() {
-    message = null;
+    messages = [];
     try {
-      if (shareable) await navigator.share(shareable);
-    } catch {
-      // Cancelled by the user. The other buttons remain.
+      await navigator.share({ title: appointment.title, text });
+    } catch (error) {
+      // Nothing to do if the user has cancelled.
+      if ((error as Error).name !== "AbortError") await copy("share.copied");
     }
   }
 </script>
@@ -98,7 +101,7 @@
       {#if shareable}<button onclick={share}>{t("share.send")}</button>{/if}
     </div>
   {/if}
-  <p role="status">{message ? t(message) : ""}</p>
+  <p role="status">{messages.map((message) => t(message)).join(" ")}</p>
   <footer><button class="primary" onclick={() => dialog?.close()}>{t("dialog.done")}</button></footer>
 </Dialog>
 

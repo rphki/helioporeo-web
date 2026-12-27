@@ -95,6 +95,7 @@
   "share.copied": "Texte copié.",
   "share.copyFailed": "La copie est impossible ici. Sélectionnez le texte et copiez-le vous-même.",
   "share.mailCopied": "Le texte est trop long pour un lien, il a donc été copié. Collez-le dans l'e-mail.",
+  "share.mailFile": "Le fichier calendrier a été enregistré. Joignez-le à l'e-mail.",
   "share.past": "Ce rendez-vous commence dans le passé et ne peut pas être partagé.",
   "settings.language": "Langue",
   "settings.automatic": "Automatique",

@@ -95,6 +95,7 @@
   "share.copied": "Texto copiado.",
   "share.copyFailed": "Não é possível copiar aqui. Selecione o texto e copie-o manualmente.",
   "share.mailCopied": "O texto é longo demais para um link e foi copiado. Cole-o no e-mail.",
+  "share.mailFile": "O arquivo de calendário foi salvo. Anexe-o ao e-mail.",
   "share.past": "Esta reunião começa no passado e não pode ser compartilhada.",
   "settings.language": "Idioma",
   "settings.automatic": "Automático",
