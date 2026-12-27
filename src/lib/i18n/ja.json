@@ -12,5 +12,12 @@
   "update.dismiss": "後で",
   "group.latitude": "極夜と赤道",
   "group.dateLine": "日付変更線付近",
-  "group.offsets": "正時を越えて"
+  "group.offsets": "正時を越えて",
+  "nav.previousMonth": "前の月",
+  "nav.previousDay": "前の日",
+  "nav.now": "現在時刻に戻る",
+  "nav.nextDay": "次の日",
+  "nav.nextMonth": "次の月",
+  "plan.time": "時刻",
+  "plan.duration": "所要時間"
 }

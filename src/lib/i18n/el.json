@@ -12,5 +12,12 @@
   "update.dismiss": "Αργότερα",
   "group.latitude": "Πολική νύχτα και ισημερινός",
   "group.dateLine": "Στη γραμμή αλλαγής ημερομηνίας",
-  "group.offsets": "Πέρα από τις ολόκληρες ώρες"
+  "group.offsets": "Πέρα από τις ολόκληρες ώρες",
+  "nav.previousMonth": "Προηγούμενος μήνας",
+  "nav.previousDay": "Προηγούμενη ημέρα",
+  "nav.now": "Επιστροφή στην τρέχουσα ώρα",
+  "nav.nextDay": "Επόμενη ημέρα",
+  "nav.nextMonth": "Επόμενος μήνας",
+  "plan.time": "Ώρα",
+  "plan.duration": "Διάρκεια"
 }

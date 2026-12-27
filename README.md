@@ -6,8 +6,18 @@ you see at a glance when people in several time zones are awake and at work.
 **[Open the web app](https://rphki.github.io/helioporeo-web/)**: nothing to install, free, no account. You
 can add it to your home screen, and it works offline.
 
-> **Early stage.** The app shows your time zone and three groups of example places so far. Planning
-> appointments, places of your own and sharing follow step by step.
+> **Early stage.** You can plan appointments with your time zone and three groups of example places so far.
+> Places of your own and sharing follow step by step.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| ← → | Half an hour earlier or later |
+| Shift + ← → | Previous or next day |
+| Page ↑ Page ↓ | Previous or next month |
+| + − | Longer or shorter appointment |
+| Esc | Back to the current time |
 
 ## Packages
 

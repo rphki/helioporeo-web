@@ -12,5 +12,12 @@
   "update.dismiss": "Più tardi",
   "group.latitude": "Notte polare ed equatore",
   "group.dateLine": "Alla linea del cambiamento di data",
-  "group.offsets": "Oltre le ore intere"
+  "group.offsets": "Oltre le ore intere",
+  "nav.previousMonth": "Mese precedente",
+  "nav.previousDay": "Giorno precedente",
+  "nav.now": "Torna all'ora attuale",
+  "nav.nextDay": "Giorno successivo",
+  "nav.nextMonth": "Mese successivo",
+  "plan.time": "Ora",
+  "plan.duration": "Durata"
 }

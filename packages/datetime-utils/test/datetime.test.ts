@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  addDays, buildCalendarEvent, commonIntervals, dailyHours, dayWindow, localDate, offsetMinutes, utcForLocalTime, zonedParts,
+  addDays, addMonths, buildCalendarEvent, commonIntervals, dailyHours, dayWindow, localDate, offsetMinutes, utcForLocalTime, zonedParts,
 } from "../src/index.ts";
 
 const iso = (utcMs: number) => new Date(utcMs).toISOString().slice(0, 16);
@@ -14,6 +14,14 @@ test("addDays crosses months, years and leap days", () => {
   assert.equal(addDays("2026-12-31", 1), "2027-01-01");
   assert.equal(addDays("2028-02-28", 1), "2028-02-29");
   assert.equal(addDays("2027-03-01", -1), "2027-02-28");
+});
+
+test("addMonths keeps the day of the month where it exists", () => {
+  assert.equal(addMonths("2027-01-31", 1), "2027-02-28");
+  assert.equal(addMonths("2028-01-31", 1), "2028-02-29");
+  assert.equal(addMonths("2027-02-28", 1, 31), "2027-03-31");
+  assert.equal(addMonths("2027-01-15", -1), "2026-12-15");
+  assert.equal(addMonths("2026-12-31", 14), "2028-02-29");
 });
 
 test("offsets of whole, half and quarter hour zones", () => {

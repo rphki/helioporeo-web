@@ -11,6 +11,7 @@ dailyHours(window, "Asia/Tokyo", 9, 17);                 // office hours within 
 commonIntervals([hoursInBerlin, hoursInTokyo]);          // periods that all have in common
 localDate(Date.now(), "Asia/Tokyo");                     // "2026-12-31"
 addDays("2026-12-31", 1);                                // "2027-01-01"
+addMonths("2027-01-31", 1);                              // "2027-02-28"
 buildCalendarEvent({ uid, start, end, title, prodId });  // content of an .ics file
 ```
 

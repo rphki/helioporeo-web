@@ -33,3 +33,8 @@ export function formatOffset(utcMs: number, timeZone: string): string {
   const hours = Math.floor(Math.abs(minutes) / 60);
   return `${minutes < 0 ? "-" : "+"}${hours}${rest ? `:${String(rest).padStart(2, "0")}` : ""}`;
 }
+
+const number = new Intl.NumberFormat(locale);
+
+/** For example "1,5 h". */
+export const formatHours = (value: number) => `${number.format(value)}\u00a0h`;

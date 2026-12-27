@@ -21,15 +21,14 @@
 
 <style>
   .hint {
-    position: fixed;
-    inset: auto 0 0;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 8px calc(12px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))
-      calc(12px + env(safe-area-inset-left));
+    margin: 0 6px 12px;
+    padding: 8px 12px;
+    border-radius: 12px;
     background: var(--panel);
-    border-top: 1px solid var(--accent);
+    border: 1px solid var(--accent);
   }
 </style>

@@ -1,35 +1,74 @@
 <script lang="ts">
   /**
    * The home place and the groups below it. Exactly one group is open. The phone hours that home
-   * and the open group have in common are marked across all bars.
+   * and the open group have in common are marked across all bars, and so is the planned time.
    */
-  import { commonIntervals, dayWindow, localDate } from "@rphki/datetime-utils";
+  import { commonIntervals } from "@rphki/datetime-utils";
+  import { formatDate, formatTime } from "./format.ts";
   import { phoneHours } from "./hours.ts";
+  import { t } from "./i18n/index.ts";
   import PlaceRow from "./PlaceRow.svelte";
   import type { Group, Place } from "./places.ts";
+  import type { Planner } from "./planner.svelte.ts";
   import { load, save } from "./storage.ts";
 
-  let { home, groups, now }: { home: Place; groups: Group[]; now: number } = $props();
+  let { planner, groups }: { planner: Planner; groups: Group[] } = $props();
 
   let openId = $state(load("open-group"));
   const open = $derived(Math.max(0, groups.findIndex((g) => g.id === openId)));
 
-  // A string only changes at midnight, so the bars are not calculated anew every minute.
-  const today = $derived(localDate(now, home.timeZone));
-  const day = $derived(dayWindow(today, home.timeZone));
+  const home = $derived(planner.home);
+  const day = $derived(planner.day);
   const common = $derived(
     commonIntervals([home, ...(groups[open]?.places ?? [])].map((place) => phoneHours(day, place.timeZone))),
   );
-  const percent = (at: number) => ((at - day.start) / (day.end - day.start)) * 100;
+  const percent = (utcMs: number) => ((utcMs - day.start) / (day.end - day.start)) * 100;
 
   function show(id: string) {
     openId = id;
     save("open-group", id);
   }
+
+  /** Where a touch began, until it is clear that it does not scroll the page. */
+  let pending: { x: number; y: number } | null = null;
+
+  function plan(e: PointerEvent) {
+    const bar = marks.getBoundingClientRect();
+    planner.planAt((e.clientX - bar.left) / bar.width);
+  }
+
+  function down(e: PointerEvent & { currentTarget: HTMLElement }) {
+    if (e.button !== 0 || !e.isPrimary || !(e.target as Element).closest(".bar")) return;
+    // This tap only closes the slider for the duration.
+    if (e.pointerType === "touch" && document.querySelector("[popover]:popover-open")) return;
+    if (e.pointerType === "touch") pending = { x: e.clientX, y: e.clientY };
+    else {
+      e.currentTarget.setPointerCapture(e.pointerId);
+      plan(e);
+    }
+  }
+
+  function move(e: PointerEvent & { currentTarget: HTMLElement }) {
+    if (pending && Math.abs(e.clientX - pending.x) > 6 && Math.abs(e.clientX - pending.x) > Math.abs(e.clientY - pending.y)) {
+      pending = null;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    if (!pending && e.currentTarget.hasPointerCapture(e.pointerId)) plan(e);
+  }
+
+  /** A short tap plans the time as well. */
+  function up(e: PointerEvent) {
+    if (pending) plan(e);
+    pending = null;
+  }
+
+  let marks: HTMLElement;
 </script>
 
-<div class="board">
-  <div class="home"><PlaceRow place={home} {day} {now} /></div>
+<!-- The keyboard is handled for the whole page in +page.svelte. -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
+<div class="board" onpointerdown={down} onpointermove={move} onpointerup={up} onpointercancel={() => (pending = null)}>
+  <div class="home"><PlaceRow place={home} {planner} /></div>
   {#each groups as group, i (group.id)}
     <section style:grid-row={i + 2}>
       <h2>
@@ -39,15 +78,30 @@
         </button>
       </h2>
       {#if i === open}
-        {#each group.places as place (place)}<PlaceRow {place} {day} {now} />{/each}
+        {#each group.places as place (place)}<PlaceRow {place} {planner} />{/each}
       {/if}
     </section>
   {/each}
   <!-- From the home place to the end of the open group. -->
-  <div class="marks" style:grid-row="1 / {open + 3}">
+  <div class="marks" bind:this={marks} style:grid-row="1 / {open + 3}">
     {#each common as { start, end } (start)}
       <div class="common" style="left: {percent(start)}%; right: {100 - percent(end)}%"></div>
     {/each}
+    {#if planner.end !== null}
+      <div class="range" style="left: {percent(planner.at)}%; right: {Math.max(0, 100 - percent(planner.end))}%"></div>
+      {#if planner.end <= day.end}<div class="end" style:left="{percent(planner.end)}%"></div>{/if}
+      <div class="needle" style:left="{percent(planner.at)}%"></div>
+    {/if}
+    <div
+      class="slider"
+      role="slider"
+      tabindex="0"
+      aria-label={t("plan.time")}
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow={Math.round(percent(planner.at))}
+      aria-valuetext="{formatDate(planner.at, home.timeZone)}, {formatTime(planner.at, home.timeZone)}"
+    ></div>
   </div>
 </div>
 
@@ -102,9 +156,29 @@
     margin: 28px 12px 0;
     pointer-events: none;
   }
-  .common {
+  .marks > * {
     position: absolute;
     inset-block: 0;
+  }
+  .common {
     background: var(--common);
+  }
+  .range {
+    background: var(--range);
+  }
+  .needle,
+  .end {
+    width: 2px;
+    margin-left: -1px;
+    background: #ff0000;
+  }
+  .end {
+    width: 1px;
+    margin-left: 0;
+  }
+  /* Only seen as a focus ring around all bars. */
+  .slider {
+    inset-inline: -4px;
+    border-radius: 6px;
   }
 </style>

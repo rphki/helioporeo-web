@@ -8,7 +8,7 @@
   import { officeHours, phoneHours } from "./hours.ts";
   import type { Place } from "./places.ts";
 
-  let { place, day, now }: { place: Place; day: Interval; now: number } = $props();
+  let { place, day, at }: { place: Place; day: Interval; at: number } = $props();
 
   const COLORS: Record<SunPhase, string> = {
     night: "#000000",
@@ -21,7 +21,7 @@
     day: "#e0d000",
   };
 
-  const percent = (at: number) => ((at - day.start) / (day.end - day.start)) * 100;
+  const percent = (utcMs: number) => ((utcMs - day.start) / (day.end - day.start)) * 100;
   const position = ({ start, end }: Interval) => `left: ${percent(start)}%; right: ${100 - percent(end)}%`;
 
   // A gradient with hard stops needs a single element for the whole bar.
@@ -37,7 +37,7 @@
 <div class="bar" style:background="linear-gradient(to right, {gradient})">
   {#each phone as hours (hours.start)}<i class="phone" style={position(hours)}></i>{/each}
   {#each office as hours (hours.start)}<i class="office" style={position(hours)}></i>{/each}
-  {#if now >= day.start && now < day.end}<b style:left="{percent(now)}%"></b>{/if}
+  {#if at >= day.start && at < day.end}<b style:left="{percent(at)}%"></b>{/if}
 </div>
 
 <style>
@@ -47,12 +47,22 @@
     height: 28px;
     border-radius: 3px;
     outline: 1px solid var(--muted);
+    cursor: ew-resize;
+    /* Dragging sideways plans a time, up and down scrolls the page. */
+    touch-action: pan-y;
+  }
+  /* Easier to hit with a finger. */
+  .bar::before {
+    content: "";
+    position: absolute;
+    inset: -4px 0 -8px;
   }
   i {
     position: absolute;
     bottom: -3px;
     height: 5px;
     border-radius: 2px;
+    pointer-events: none;
   }
   .phone {
     background: green;
@@ -68,5 +78,6 @@
     border-radius: 50%;
     background: #ff0000;
     transform: translate(-50%, -50%);
+    pointer-events: none;
   }
 </style>
