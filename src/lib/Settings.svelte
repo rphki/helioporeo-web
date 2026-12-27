@@ -1,8 +1,8 @@
 <script lang="ts">
-  /** Dialog with settings, the backup of places and groups, help and legal links. */
+  /** Dialog with settings, the backup of places and groups, and help. */
   import Choice from "./Choice.svelte";
   import Dialog from "./Dialog.svelte";
-  import { browserLang, chooseLang, chosenLang, lang, langName, languages, t, type Lang, type MessageKey } from "./i18n/index.ts";
+  import { browserLang, chooseLang, chosenLang, langName, languages, t, type Lang, type MessageKey } from "./i18n/index.ts";
   import { download } from "./download.ts";
   import { readBackup, type Backup, type Library } from "./library.svelte.ts";
   import { reportUrl } from "./report.ts";
@@ -19,12 +19,6 @@
   const steps = [
     { value: STEPS[0] as number, label: t("settings.halfHours") },
     { value: STEPS[1] as number, label: t("settings.quarterHours") },
-  ];
-
-  const LEGAL: [page: string, label: MessageKey][] = [
-    ["impressum", "legal.imprint"],
-    ["privacy", "legal.privacy"],
-    ["terms", "legal.terms"],
   ];
 
   function saveFile() {
@@ -85,11 +79,6 @@
     >
     <a class="button" href={reportUrl()}>{t("report.open")}</a>
   </div>
-  <p class="legal">
-    {#each LEGAL as [page, label] (page)}
-      <a href="https://helioporeo.app/{lang}/{page}.html" target="_blank" rel="noopener">{t(label)}</a>
-    {/each}
-  </p>
   {#if !backup}
     <footer><button class="primary" onclick={() => dialog?.close()}>{t("dialog.done")}</button></footer>
   {/if}
@@ -135,16 +124,5 @@
     stroke: currentColor;
     stroke-width: 1.5;
     pointer-events: none;
-  }
-  .legal {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 18px;
-    margin: 8px 0 0;
-  }
-  .legal a {
-    padding: 8px 0;
-    color: var(--accent);
-    text-underline-offset: 3px;
   }
 </style>

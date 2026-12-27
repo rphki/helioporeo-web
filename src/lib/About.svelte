@@ -2,7 +2,7 @@
   /** The About dialog. No close button: Esc or a click beside it closes it. */
   import { asset } from "$app/paths";
   import Dialog from "./Dialog.svelte";
-  import { t } from "./i18n/index.ts";
+  import { lang, t } from "./i18n/index.ts";
   import Licenses from "./Licenses.svelte";
   import photo from "./photo/raphael-kirchner.webp";
 
@@ -40,6 +40,10 @@
       Powered by <button onclick={() => show(true)}>open source software</button>
     </p>
     <p>{@render link("https://github.com/rphki/helioporeo-web", "github.com/rphki/helioporeo-web")}</p>
+    <p>
+      {@render link(`https://helioporeo.app/${lang}/impressum.html`, t("legal.imprint"))} •
+      {@render link(`https://helioporeo.app/${lang}/privacy.html`, t("legal.privacy"))}
+    </p>
     <section>
       <img class="photo" src={photo} alt="Raphael Kirchner" draggable="false" />
       <p>{t("about.built")} <br />{t("about.workshops")} {@render link("https://rphki.com", "rphki.com")}</p>
