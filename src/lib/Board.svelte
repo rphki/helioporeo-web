@@ -3,10 +3,8 @@
    * The home place and the groups below it. Exactly one group is open. The phone hours that home
    * and the open group have in common are marked across all bars, and so is the planned time.
    */
-  import { onDestroy } from "svelte";
   import { commonIntervals } from "@rphki/datetime-utils";
   import { formatDate, formatTime } from "./format.ts";
-  import BarHint from "./BarHint.svelte";
   import { phoneHours } from "./hours.ts";
   import { t } from "./i18n/index.ts";
   import GroupEditor from "./GroupEditor.svelte";
@@ -15,7 +13,7 @@
   import PlaceSearch from "./PlaceSearch.svelte";
   import { sortPlaces } from "./places.ts";
   import type { Planner } from "./planner.svelte.ts";
-  import { tip, tips } from "./tips.svelte.ts";
+  import { tip, tips, type Tip } from "./tips.svelte.ts";
 
   let { planner, library }: { planner: Planner; library: Library } = $props();
 
@@ -34,6 +32,16 @@
     commonIntervals([home, ...places].map((place) => phoneHours(day, place.timeZone))),
   );
   const percent = (utcMs: number) => ((utcMs - day.start) / (day.end - day.start)) * 100;
+  /** The planned time on the bars. Past midnight it goes on at the left. */
+  const ranges = $derived.by(() => {
+    if (planner.end === null) return [];
+    const rest = planner.end - day.end;
+    if (rest <= 0) return [{ start: planner.at, end: planner.end }];
+    return [
+      { start: planner.at, end: day.end },
+      { start: day.start, end: day.start + rest },
+    ];
+  });
 
   function add() {
     editing = library.addGroup();
@@ -59,7 +67,7 @@
     pressedBar = !!document.elementFromPoint(e.clientX, e.clientY)?.closest(".bar");
     if (e.button !== 0 || !e.isPrimary || !pressedBar) return;
     used = true;
-    closeHint();
+    tips.close();
     // This tap only closes the slider for the duration.
     if (e.pointerType === "touch" && document.querySelector("[popover=auto]:popover-open")) return;
     if (e.pointerType === "touch") pending = { x: e.clientX, y: e.clientY };
@@ -85,42 +93,28 @@
 
   let marks: HTMLElement;
 
-  /** The bar with the hint, and where the mouse entered it. */
-  let hint = $state.raw<{ bar: Element; x: number } | null>(null);
-  let hintTimer: ReturnType<typeof setTimeout>;
-  /** The bars were used, so the hint waits until the mouse has left them. */
+  const barTip = $derived<Tip>({ id: "bar", title: t("intro.plan.title"), text: t("tip.bar"), keys: ["← →"] });
+  let onBar = false;
+  /** The bars were used, so their tooltip waits until the mouse has left them. */
   let used = false;
-
-  function hintSoon(next: typeof hint, ms: number) {
-    clearTimeout(hintTimer);
-    hintTimer = setTimeout(() => (hint = next), ms);
-  }
 
   function over(e: PointerEvent) {
     if (e.pointerType === "touch" || e.buttons) return;
     const target = e.target as Element;
     const bar = target.closest(".bar");
     if (bar) {
-      if (!used && !tips.understood) hintSoon({ bar, x: e.clientX }, 150);
-    } else if (target.closest("[popover]")) clearTimeout(hintTimer);
-    else leave();
+      onBar = true;
+      if (!used) tips.open(bar, barTip, e.clientX, 150);
+    } else leave();
   }
 
-  /** Leaves the time to reach the checkbox in the hint. */
   function leave() {
     used = false;
-    if (hint) hintSoon(null, 300);
-    else clearTimeout(hintTimer);
+    if (onBar) tips.leave();
+    onBar = false;
   }
-
-  function closeHint() {
-    clearTimeout(hintTimer);
-    hint = null;
-  }
-  onDestroy(() => clearTimeout(hintTimer));
 </script>
 
-<svelte:window onkeydown={(e) => e.key === "Escape" && closeHint()} onscroll={closeHint} />
 <!-- The keyboard is handled for the whole page in +page.svelte. -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
@@ -139,14 +133,14 @@
       <h2>
         <button
           aria-expanded={i === open}
-          {@attach i !== open && tip({ title: t("tip.group.title"), text: t("tip.group") })}
+          {@attach i !== open && tip({ id: "group", title: t("tip.group.title"), text: t("tip.group") })}
           onclick={() => library.show(group.id)}>
           <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" /></svg>
           <span>{group.name || t("group.new")}</span>
         </button>
         {#if i === open}<button
             class="edit"
-            {@attach tip({ title: t("group.editTitle"), text: t("tip.group.edit") })}
+            {@attach tip({ id: "edit", title: t("group.editTitle"), text: t("tip.group.edit") })}
             onclick={() => (editing = group.id)}>{t("group.edit")}</button
           >{/if}
       </h2>
@@ -158,7 +152,7 @@
   <button
     class="add"
     style:grid-row={groups.length + 2}
-    {@attach tip({ title: t("group.add"), text: t("tip.group.add") })}
+    {@attach tip({ id: "add", title: t("group.add"), text: t("tip.group.add") })}
     onclick={add}>+ {t("group.add")}</button
   >
   <!-- From the home place to the end of the open group. -->
@@ -167,8 +161,10 @@
       <div class="common" style="left: {percent(start)}%; right: {100 - percent(end)}%"></div>
     {/each}
     {#if planner.end !== null}
-      <div class="range" style="left: {percent(planner.at)}%; right: {Math.max(0, 100 - percent(planner.end))}%"></div>
-      {#if planner.end <= day.end}<div class="end" style:left="{percent(planner.end)}%"></div>{/if}
+      {#each ranges as { start, end } (start)}
+        <div class="range" style="left: {percent(start)}%; right: {100 - percent(end)}%"></div>
+      {/each}
+      <div class="end" style:left="{percent(ranges[ranges.length - 1].end)}%"></div>
       <div class="needle" style:left="{percent(planner.at)}%"></div>
     {/if}
     <div
@@ -176,16 +172,13 @@
       role="slider"
       tabindex="0"
       aria-label={t("plan.time")}
-      {@attach tip({ title: t("plan.time"), keys: ["← →"] })}
+      {@attach tip({ id: "bar", title: t("plan.time"), keys: ["← →"] })}
       aria-valuemin="0"
       aria-valuemax="100"
       aria-valuenow={Math.round(percent(planner.at))}
       aria-valuetext="{formatDate(planner.at, home.timeZone)}, {formatTime(planner.at, home.timeZone)}"
     ></div>
   </div>
-  {#key hint}
-    {#if hint && !tips.understood}<BarHint {...hint} />{/if}
-  {/key}
 </div>
 {#if edited}
   <GroupEditor group={edited} {library} at={day.start} onclose={() => (editing = null)} />

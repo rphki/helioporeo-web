@@ -12,7 +12,7 @@ browser.
 | `src/lib/Board.svelte` | Home place and groups on a grid, marks across all bars, planning by dragging |
 | `src/lib/Controls.svelte` | Buttons for days and months, slider for the duration |
 | `src/lib/PlaceRow.svelte`, `SunBar.svelte` | One place: flag, date and time, the day as a bar |
-| `src/lib/tips.svelte.ts`, `TipCard.svelte`, `BarHint.svelte` | Tooltips with keys, attached with `tip()`, and the hint at the bars |
+| `src/lib/tips.svelte.ts`, `TipCard.svelte` | Tooltips with keys, attached with `tip()`. Each one stays away once the user has understood it, the settings turn all of them off. |
 | `src/lib/ShareAppointment.svelte`, `appointment.ts` | Text and calendar file of an appointment, sending them |
 | `src/lib/library.svelte.ts` | Home place and groups of the user: stored on the device, backup files |
 | `src/lib/places.ts`, `zoneCities.json` | Types, sorting, example groups, home place guessed from the time zone |

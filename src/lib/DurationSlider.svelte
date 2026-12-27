@@ -2,7 +2,7 @@
   import { t } from "./i18n/index.ts";
   import { tip, type Tip } from "./tips.svelte.ts";
 
-  export const durationTip = (): Tip => ({ title: t("plan.duration"), text: t("tip.duration"), keys: ["+", "−"] });
+  export const durationTip = (): Tip => ({ id: "duration", title: t("plan.duration"), text: t("tip.duration"), keys: ["+", "−"] });
 </script>
 
 <script lang="ts">

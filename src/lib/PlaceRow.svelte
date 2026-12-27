@@ -29,9 +29,9 @@
   <p>
     <svg aria-hidden="true"><use href="{asset('flags.svg')}#{place.country}" /></svg>
     <span class="name">
-      <button {@attach tip({ title: t("place.info"), text: t("tip.place") })} onclick={() => (info = true)}>{place.name}</button>
+      <button {@attach tip({ id: "place", title: t("place.info"), text: t("tip.place") })} onclick={() => (info = true)}>{place.name}</button>
       {#if onchange}
-        <button class="change" aria-label={t("home.change")} {@attach tip({ title: t("home.change"), text: t("tip.home") })} onclick={onchange}>
+        <button class="change" aria-label={t("home.change")} {@attach tip({ id: "home", title: t("home.change"), text: t("tip.home") })} onclick={onchange}>
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5l.7-3L11 2.7l2.3 2.3-7.8 7.8z" /></svg>
         </button>
       {/if}

@@ -88,10 +88,10 @@
 <main>
   <header>
     <h1><img src={asset("logo.png")} alt="Helioporeo" width="184" height="20" /></h1>
-    <button aria-label={t("settings.title")} {@attach tip({ title: t("settings.title"), text: t("tip.settings") })} onclick={() => (settings = true)}>
+    <button aria-label={t("settings.title")} {@attach tip({ id: "settings", title: t("settings.title"), text: t("tip.settings") })} onclick={() => (settings = true)}>
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d={ICONS.settings} /></svg>
     </button>
-    <button aria-label={t("about.open")} {@attach tip({ title: t("about.open"), text: t("tip.about") })} onclick={() => (about = true)}>
+    <button aria-label={t("about.open")} {@attach tip({ id: "about", title: t("about.open"), text: t("tip.about") })} onclick={() => (about = true)}>
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d={ICONS.about} /></svg>
     </button>
   </header>
@@ -102,7 +102,7 @@
   </footer>
 </main>
 {#key tips.current}
-  {#if tips.current}<TipCard {...tips.current} />{/if}
+  {#if tips.current && !tips.current.anchor.closest("dialog")}<TipCard {...tips.current} />{/if}
 {/key}
 {#if settings}<Settings {planner} {library} onintro={() => (intro = true)} onclose={() => (settings = false)} />{/if}
 {#if sharing}<ShareAppointment {planner} {library} onclose={() => (sharing = false)} />{/if}

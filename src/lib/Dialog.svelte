@@ -2,6 +2,8 @@
   /** A modal dialog. Esc or a click beside it closes it. */
   import { onMount, type Snippet } from "svelte";
   import type { ClassValue } from "svelte/elements";
+  import TipCard from "./TipCard.svelte";
+  import { tips } from "./tips.svelte.ts";
 
   let {
     label,
@@ -36,6 +38,10 @@
 
 <dialog bind:this={element} tabindex="-1" class={className} aria-label={label} {onclose}>
   {@render children()}
+  <!-- Outside of the open dialog, the checkbox of a tooltip could not be clicked. -->
+  {#key tips.current}
+    {#if tips.current && tips.current.anchor.closest("dialog") === dialog}<TipCard {...tips.current} />{/if}
+  {/key}
 </dialog>
 
 <style>

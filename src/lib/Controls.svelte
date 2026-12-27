@@ -33,10 +33,10 @@
   onDestroy(release);
 </script>
 
-{#snippet button(label: MessageKey, text: MessageKey, keys: string[], path: string, step: () => void, interval?: number)}
+{#snippet button(id: string, label: MessageKey, text: MessageKey, keys: string[], path: string, step: () => void, interval?: number)}
   <button
     aria-label={t(label)}
-    {@attach tip({ title: t(label), text: t(text), keys })}
+    {@attach tip({ id, title: t(label), text: t(text), keys })}
     onpointerdown={(e) => interval && e.button === 0 && press(step, interval)}
     onpointerup={release}
     onpointerleave={release}
@@ -53,15 +53,15 @@
 {/snippet}
 
 {#if planner.end !== null}
-  <button class="share primary" {@attach tip({ title: t("share.title"), text: t("tip.share") })} onclick={onshare}>{t("share.title")}</button>
+  <button class="share primary" {@attach tip({ id: "share", title: t("share.title"), text: t("tip.share") })} onclick={onshare}>{t("share.title")}</button>
 {/if}
 <div class="controls">
   <div class="buttons">
-    {@render button("nav.previousMonth", "tip.hold", [`Shift ${ALT} ←`, "Page ↑"], ICONS.previousMonth, () => planner.moveMonths(-1), 300)}
-    {@render button("nav.previousDay", "tip.hold", ["Shift ←"], ICONS.previousDay, () => planner.moveDays(-1), 120)}
-    {@render button("nav.now", "tip.now", ["Esc"], ICONS.now, () => planner.reset())}
-    {@render button("nav.nextDay", "tip.hold", ["Shift →"], ICONS.nextDay, () => planner.moveDays(1), 120)}
-    {@render button("nav.nextMonth", "tip.hold", [`Shift ${ALT} →`, "Page ↓"], ICONS.nextMonth, () => planner.moveMonths(1), 300)}
+    {@render button("month", "nav.previousMonth", "tip.hold", [`Shift ${ALT} ←`, "Page ↑"], ICONS.previousMonth, () => planner.moveMonths(-1), 300)}
+    {@render button("day", "nav.previousDay", "tip.hold", ["Shift ←"], ICONS.previousDay, () => planner.moveDays(-1), 120)}
+    {@render button("now", "nav.now", "tip.now", ["Esc"], ICONS.now, () => planner.reset())}
+    {@render button("day", "nav.nextDay", "tip.hold", ["Shift →"], ICONS.nextDay, () => planner.moveDays(1), 120)}
+    {@render button("month", "nav.nextMonth", "tip.hold", [`Shift ${ALT} →`, "Page ↓"], ICONS.nextMonth, () => planner.moveMonths(1), 300)}
     <button class="open" popovertarget="duration" {@attach tip(durationTip())}>
       <span>{t("plan.duration")}</span>
       <strong>{formatHours(planner.hours)}</strong>

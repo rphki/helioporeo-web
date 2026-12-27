@@ -56,7 +56,7 @@
         <span>{place.name}</span>
         <button
           aria-label={t("place.remove", { name: place.name })}
-          {@attach tip({ title: t("place.remove", { name: place.name }) })}
+          {@attach tip({ id: "remove", title: t("place.remove", { name: place.name }) })}
           onclick={() => library.changeGroup(group.id, { places: group.places.filter((p) => p !== place) })}>×</button
         >
       </li>

@@ -15,7 +15,7 @@
     <div class="hint">
       <span>{t("update.available")}</span>
       <button class="primary" onclick={reload}>{t("update.reload")}</button>
-      <button aria-label={t("update.dismiss")} {@attach tip({ title: t("update.dismiss") })} onclick={() => (reload = null)}>×</button>
+      <button aria-label={t("update.dismiss")} {@attach tip({ id: "dismiss", title: t("update.dismiss") })} onclick={() => (reload = null)}>×</button>
     </div>
   {/if}
 </div>

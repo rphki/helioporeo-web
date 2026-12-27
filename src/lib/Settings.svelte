@@ -17,6 +17,13 @@
   let backup = $state.raw<Backup | null>(null);
   let message = $state<MessageKey | null>(null);
 
+  /** Touch screens have no tooltips. */
+  const hasTips = matchMedia("(any-hover: hover)").matches;
+  const onOff = [
+    { value: "on", label: t("settings.on") },
+    { value: "off", label: t("settings.off") },
+  ];
+
   const steps = [
     { value: STEPS[0] as number, label: t("settings.halfHours") },
     { value: STEPS[1] as number, label: t("settings.quarterHours") },
@@ -80,8 +87,13 @@
     >
     <a class="button" href={reportUrl()}>{t("report.open")}</a>
   </div>
-  {#if tips.understood}
-    <div class="buttons"><button onclick={() => (tips.understood = false)}>{t("settings.barHint")}</button></div>
+  {#if hasTips}
+    <div class="tips">
+      <Choice label={t("settings.tips")} options={onOff} value={tips.off ? "off" : "on"} onchange={(value) => (tips.off = value === "off")} />
+    </div>
+    {#if tips.someUnderstood && !tips.off}
+      <div class="buttons"><button onclick={() => tips.showAll()}>{t("settings.showTips")}</button></div>
+    {/if}
   {/if}
   {#if !backup}
     <footer><button class="primary" onclick={() => dialog?.close()}>{t("dialog.done")}</button></footer>
@@ -100,8 +112,8 @@
     display: flex;
     gap: 8px;
   }
-  .buttons + .buttons {
-    margin-top: 8px;
+  .tips {
+    margin: 20px 0 8px;
   }
   .buttons > * {
     flex: 1;

@@ -1,15 +1,14 @@
 <script lang="ts">
   /** The box of a tooltip, above or below its element. It lies on top of everything, also of dialogs. */
-  import { onMount, type Snippet } from "svelte";
-  import type { Tip } from "./tips.svelte.ts";
+  import { onMount } from "svelte";
+  import { t } from "./i18n/index.ts";
+  import { tips, type Tip } from "./tips.svelte.ts";
 
-  let { anchor, tip, x, children }: {
+  let { anchor, tip, x }: {
     anchor: Element;
     tip: Tip;
     /** Where to center the box, otherwise at the middle of the element */
     x?: number;
-    /** What the user can operate. Without it, the mouse passes through. */
-    children?: Snippet;
   } = $props();
 
   const GAP = 8;
@@ -27,7 +26,7 @@
 </script>
 
 <!-- Manual: the popover "auto" would close the slider for the duration. -->
-<div class={["tip", { passive: !children }]} popover="manual" bind:this={card} role={children ? "note" : "tooltip"}>
+<div class="tip" popover="manual" bind:this={card} role="note" onpointerenter={tips.keep} onpointerleave={tips.leave}>
   <p class="title">
     <strong>{tip.title}</strong>
     {#if tip.keys}
@@ -40,7 +39,11 @@
     {/if}
   </p>
   {#if tip.text}<p>{tip.text}</p>{/if}
-  {@render children?.()}
+  <!-- Pressing the checkbox leaves the focus where it is. -->
+  <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+  <label onmousedown={(e) => e.preventDefault()}>
+    <input type="checkbox" onchange={() => tips.understand(tip.id)} />{t("tip.understood")}
+  </label>
 </div>
 
 <style>
@@ -61,8 +64,19 @@
     line-height: 1.4;
     animation: appear 0.12s ease-out;
   }
-  .passive {
-    pointer-events: none;
+  label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 4px -12px -10px;
+    padding: 6px 12px 10px;
+    cursor: pointer;
+  }
+  input {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: var(--accent);
   }
   @keyframes appear {
     from {
