@@ -54,7 +54,10 @@
       {@render link(`https://helioporeo.app/${lang}/impressum.html`, t("legal.imprint"))} •
       {@render link(`https://helioporeo.app/${lang}/privacy-web-app.html`, t("legal.privacy"))}
     </p>
-    <p><button onclick={recommend}>{t("recommend.open")}</button></p>
+    <p>
+      <button onclick={recommend}>{t("recommend.open")}</button> •
+      {@render link("https://github.com/rphki/helioporeo-web/issues", t("about.report"))}
+    </p>
     <p class="message" role="status">{message}</p>
     <section>
       <img class="photo" src={photo} alt="Raphael Kirchner" draggable="false" />
