@@ -54,8 +54,10 @@
     border-radius: 2px;
     pointer-events: none;
   }
+  /* Office hours lie within the phone hours, so one line separates both from the colors of the sky. */
   .phone {
     background: green;
+    outline: 1px solid #fff;
   }
   .office {
     background: lightgreen;
