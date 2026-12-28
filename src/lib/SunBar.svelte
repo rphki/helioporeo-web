@@ -45,12 +45,12 @@
   .bar::before {
     content: "";
     position: absolute;
-    inset: -4px 0 -8px;
+    inset: -4px 0 -10px;
   }
   i {
     position: absolute;
-    bottom: -3px;
-    height: 5px;
+    bottom: -8px;
+    height: 10px;
     border-radius: 2px;
     pointer-events: none;
   }

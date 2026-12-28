@@ -15,7 +15,8 @@ browser.
 | `src/lib/tips.svelte.ts`, `TipCard.svelte` | Tooltips with keys, attached with `tip()`. Each one stays away once the user has understood it, the settings turn all of them off. |
 | `src/lib/ShareAppointment.svelte`, `appointment.ts` | Text and calendar file of an appointment, sending them |
 | `src/lib/appointmentLink.ts`, `SharedAppointment.svelte` | Writes an appointment with its places into a link and reads it, the dialog for the person who opens it |
-| `scripts/share-pages.mjs`, `static/preview.png` | One page per language for these links, with the title, text and picture that messengers show |
+| `scripts/share-pages.mjs`, `static/preview.png` | Two pages per language, for these links and for recommending the app, with the title, text and picture that messengers show |
+| `src/lib/sendText.ts` | Share menu of phones, copying on computers |
 | `src/lib/library.svelte.ts` | Home place and groups of the user: stored on the device, backup files |
 | `src/lib/places.ts`, `zoneCities.json` | Types, sorting, example groups, home place guessed from the time zone |
 | `src/lib/placeIndex.ts`, `fold.ts` | Search by name and by position in the list of places |

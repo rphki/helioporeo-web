@@ -25,6 +25,7 @@
   const library = new Library();
   const planner = new Planner(library);
   let about = $state(false);
+  const aboutTip = { id: "about", title: t("about.open"), text: t("tip.about") };
   let settings = $state(false);
   let sharing = $state(false);
   // An appointment from a link, see appointmentLink.ts. It stays in the address until the dialog is closed.
@@ -99,11 +100,15 @@
 
 <main>
   <header>
-    <h1><img src={asset("logo.png")} alt="Helioporeo" width="184" height="20" /></h1>
+    <h1>
+      <button class="logo" {@attach tip(aboutTip)} onclick={() => (about = true)}>
+        <img src={asset("logo.png")} alt="Helioporeo" width="184" height="20" />
+      </button>
+    </h1>
     <button aria-label={t("settings.title")} {@attach tip({ id: "settings", title: t("settings.title"), text: t("tip.settings") })} onclick={() => (settings = true)}>
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d={ICONS.settings} /></svg>
     </button>
-    <button aria-label={t("about.open")} {@attach tip({ id: "about", title: t("about.open"), text: t("tip.about") })} onclick={() => (about = true)}>
+    <button aria-label={t("about.open")} {@attach tip(aboutTip)} onclick={() => (about = true)}>
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d={ICONS.about} /></svg>
     </button>
   </header>
@@ -148,7 +153,14 @@
     max-width: 100%;
     height: auto;
   }
-  header button {
+  /* Reaches beyond the logo, so a finger hits it. */
+  .logo {
+    margin: -12px 0;
+    padding: 12px 0;
+    border: 0;
+    background: none;
+  }
+  header > button {
     width: 44px;
     height: 44px;
     padding: 0;

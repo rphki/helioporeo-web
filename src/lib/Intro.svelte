@@ -46,11 +46,11 @@
 </script>
 
 {#snippet bar(y: number, shift: number)}
-  <svg x="0" {y} width="280" height="28" viewBox="0 0 280 28">
+  <svg x="0" {y} width="280" height="30" viewBox="0 0 280 30">
     <rect width="280" height="24" fill={COLORS.night} />
     {#each DAY as [color, width], i (i)}<rect x={left(i) + shift} {width} height="24" fill={color} />{/each}
-    <rect x={76 + shift} y="22" width="150" height="5" rx="2" fill="green" />
-    <rect x={88 + shift} y="22" width="92" height="5" rx="2" fill="lightgreen" />
+    <rect x={76 + shift} y="22" width="150" height="8" rx="2" fill="green" />
+    <rect x={88 + shift} y="22" width="92" height="8" rx="2" fill="lightgreen" />
   </svg>
 {/snippet}
 
@@ -81,7 +81,7 @@
         <circle cx="170" cy="28" r="5" fill="#ff0000" />
       {:else if step === "shared"}
         {@render bar(0, 0)}
-        {@render bar(32, 34)}
+        {@render bar(30, 34)}
         <rect class="common" x="110" width="116" height="60" />
       {:else if step === "date" || step === "now"}
         {@render icon("previousMonth", 14, step === "date")}

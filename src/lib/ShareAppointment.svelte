@@ -9,6 +9,7 @@
   import type { Library } from "./library.svelte.ts";
   import { samePlace, sortPlaces } from "./places.ts";
   import type { Planner } from "./planner.svelte.ts";
+  import { canSend, copyText, sendText } from "./sendText.ts";
 
   let { planner, library, onclose }: { planner: Planner; library: Library; onclose: () => void } = $props();
 
@@ -34,19 +35,8 @@
   /** The long link is cut off, unless the user has to copy the text by hand. */
   const preview = $derived(message === "share.copyFailed" ? text : text.replace(/(#[\w-]{12})[\w-]+/, "$1…"));
   const past = $derived(planner.at <= planner.now);
-  /**
-   * Phones offer their apps for a text. Not for the calendar file: Chrome refuses the type, although
-   * canShare() allows it. Computers have the other buttons.
-   */
-  const shareable = matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ text: "Helioporeo" });
-
   async function copy(done: MessageKey) {
-    try {
-      await navigator.clipboard.writeText(text);
-      message = done;
-    } catch {
-      message = "share.copyFailed";
-    }
+    message = (await copyText(text)) === "copied" ? done : "share.copyFailed";
   }
 
   async function mail() {
@@ -60,14 +50,11 @@
     location.href = full ?? link;
   }
 
+  /** Only the text: Chrome refuses calendar files, although canShare() allows them. */
   async function share() {
     message = null;
-    try {
-      await navigator.share({ title: appointment.title, text });
-    } catch (error) {
-      // Nothing to do if the user has cancelled.
-      if ((error as Error).name !== "AbortError") await copy("share.copied");
-    }
+    const result = await sendText(appointment.title, text);
+    if (result !== "sent") message = result === "copied" ? "share.copied" : "share.copyFailed";
   }
 </script>
 
@@ -100,7 +87,7 @@
       <button onclick={() => copy("share.copied")}>{t("share.copy")}</button>
       <button onclick={mail}>{t("share.mail")}</button>
       <button onclick={() => download(appointmentFile(appointment))}>{t("share.file")}</button>
-      {#if shareable}<button onclick={share}>{t("share.send")}</button>{/if}
+      {#if canSend}<button onclick={share}>{t("share.send")}</button>{/if}
     </div>
   {/if}
   <p role="status">{message ? t(message) : ""}</p>

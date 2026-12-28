@@ -1,15 +1,25 @@
 <script lang="ts">
   /** The About dialog. No close button: Esc or a click beside it closes it. */
-  import { asset } from "$app/paths";
+  import { asset, resolve } from "$app/paths";
   import Dialog from "./Dialog.svelte";
   import { lang, t } from "./i18n/index.ts";
   import Licenses from "./Licenses.svelte";
   import photo from "./photo/raphael-kirchner.webp";
+  import { sendText } from "./sendText.ts";
 
   let { onclose }: { onclose: () => void } = $props();
 
   let dialog = $state<HTMLDialogElement>();
   let licenses = $state(false);
+
+  // The page of the language, written by scripts/share-pages.mjs, has the preview for messengers.
+  const recommendation = `${t("recommend.text")}\n${location.origin}${resolve("/")}${lang}/app/`;
+  let message = $state("");
+
+  async function recommend() {
+    const result = await sendText("Helioporeo", recommendation);
+    message = { sent: "", copied: t("recommend.copied"), failed: recommendation }[result];
+  }
 
   function show(list: boolean) {
     licenses = list;
@@ -44,6 +54,8 @@
       {@render link(`https://helioporeo.app/${lang}/impressum.html`, t("legal.imprint"))} •
       {@render link(`https://helioporeo.app/${lang}/privacy-web-app.html`, t("legal.privacy"))}
     </p>
+    <p><button onclick={recommend}>{t("recommend.open")}</button></p>
+    <p class="message" role="status">{message}</p>
     <section>
       <img class="photo" src={photo} alt="Raphael Kirchner" draggable="false" />
       <p>{t("about.built")} <br />{t("about.workshops")} {@render link("https://rphki.com", "rphki.com")}</p>
@@ -86,6 +98,13 @@
   }
   p {
     margin: 12px 0 0;
+  }
+  .message {
+    margin-top: 2px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+    user-select: text;
   }
   .version {
     margin-top: 2px;

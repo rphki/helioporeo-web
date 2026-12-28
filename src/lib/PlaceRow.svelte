@@ -49,7 +49,7 @@
 
 <style>
   .row {
-    padding: 8px 12px 10px;
+    padding: 8px 12px 14px;
   }
   /* Above the marks that run across all bars. */
   p {
