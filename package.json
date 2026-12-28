@@ -15,7 +15,7 @@
   },
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build && node scripts/licenses.mjs",
+    "build": "vite build && node scripts/licenses.mjs && node scripts/share-pages.mjs",
     "preview": "vite preview",
     "flags": "node scripts/flags.mjs",
     "places": "node scripts/places.mjs",

@@ -1,8 +1,10 @@
 <script lang="ts">
   import "#lib/base.css";
   import { onMount } from "svelte";
-  import { asset } from "$app/paths";
+  import { replaceState } from "$app/navigation";
+  import { asset, resolve } from "$app/paths";
   import About from "#lib/About.svelte";
+  import { decodeAppointment } from "#lib/appointmentLink.ts";
   import Board from "#lib/Board.svelte";
   import Controls from "#lib/Controls.svelte";
   import { t } from "#lib/i18n/index.ts";
@@ -14,6 +16,7 @@
   import { registerServiceWorker } from "#lib/serviceWorker.ts";
   import Settings from "#lib/Settings.svelte";
   import ShareAppointment from "#lib/ShareAppointment.svelte";
+  import SharedAppointment from "#lib/SharedAppointment.svelte";
   import { load, save } from "#lib/storage.ts";
   import TipCard from "#lib/TipCard.svelte";
   import { tip, tips } from "#lib/tips.svelte.ts";
@@ -24,8 +27,18 @@
   let about = $state(false);
   let settings = $state(false);
   let sharing = $state(false);
+  // An appointment from a link, see appointmentLink.ts. It stays in the address until the dialog is closed.
+  const fromLink = location.hash.length > 1;
+  let linked = $state(fromLink);
+  const shared = fromLink ? decodeAppointment(location.hash.slice(1)) : null;
+  if (shared) planner.open(shared.start, shared.end);
   // Shown at the first start, and later from the settings.
-  let intro = $state(load("intro") !== "seen");
+  let intro = $state(!fromLink && load("intro") !== "seen");
+
+  function closeLinked() {
+    linked = false;
+    replaceState(resolve("/"), {});
+  }
 
   function closeIntro() {
     intro = false;
@@ -80,7 +93,6 @@
   <meta name="theme-color" content="#f0f0f0" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)" />
   <meta name="apple-mobile-web-app-title" content="Helioporeo" />
-  <meta name="description" content="World clock with sun times: see day, night and shared office hours of several places at a glance." />
 </svelte:head>
 
 <svelte:window onkeydown={keydown} onpointerdown={() => (tips.tabbing = false)} onscroll={tips.close} />
@@ -106,6 +118,7 @@
 {/key}
 {#if settings}<Settings {planner} {library} onintro={() => (intro = true)} onclose={() => (settings = false)} />{/if}
 {#if sharing}<ShareAppointment {planner} {library} onclose={() => (sharing = false)} />{/if}
+{#if linked}<SharedAppointment appointment={shared} {planner} {library} onclose={closeLinked} />{/if}
 {#if intro}<Intro onclose={closeIntro} />{/if}
 {#if about}<About onclose={() => (about = false)} />{/if}
 

@@ -1,5 +1,6 @@
 /** The home place and the groups of the user, stored on this device and in backup files. */
 import { exampleGroups, guessHome, samePlace, SORTS, type Group, type Place, type Sort } from "./places.ts";
+import { readPlace } from "./readPlace.ts";
 import { load, save } from "./storage.ts";
 
 export interface Backup {
@@ -9,23 +10,7 @@ export interface Backup {
 
 type Unknown = Record<string, unknown> | null | undefined;
 
-function knownTimeZone(timeZone: unknown): boolean {
-  try {
-    return typeof timeZone === "string" && !!new Intl.DateTimeFormat("en", { timeZone });
-  } catch {
-    return false;
-  }
-}
-
-/** Storage and files can hold anything. These functions throw unless everything is complete. */
-function readPlace(value: unknown): Place {
-  const { name, country, timeZone, lat, lon } = (value as Unknown) ?? {};
-  const within = (n: unknown, limit: number) => typeof n === "number" && Math.abs(n) <= limit;
-  if (typeof name !== "string" || !name || typeof country !== "string" || !/^[A-Z]{2}$/.test(country)) throw new Error("place");
-  if (!knownTimeZone(timeZone) || !within(lat, 90) || !within(lon, 180)) throw new Error("place");
-  return { name, country, timeZone, lat, lon } as Place;
-}
-
+/** Storage and files can hold anything. Throws unless everything is complete. */
 function readGroups(value: unknown): Group[] {
   if (!Array.isArray(value)) throw new Error("groups");
   const groups = value.map((group: Unknown) => {
@@ -90,10 +75,10 @@ export class Library {
     save("open-group", id);
   }
 
-  /** Adds an empty group and returns its id. */
-  addGroup(): string {
+  /** Adds a group and returns its id. */
+  addGroup(name = "", places: Place[] = []): string {
     const id = crypto.randomUUID();
-    this.groups = [...this.#groups, { id, name: "", sort: "offset", places: [] }];
+    this.groups = [...this.#groups, { id, name, sort: "offset", places }];
     return id;
   }
 

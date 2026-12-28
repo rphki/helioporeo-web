@@ -7,7 +7,9 @@ you see at a glance when people in several time zones are awake and at work.
 can add it to your home screen, and it works offline.
 
 Drag the needle to a time that suits everyone, choose the length and share the appointment as text or as a
-calendar file with the times of all places. Places, groups and settings stay on your device.
+calendar file with the times of all places. The text has a link that opens the appointment in the app, also
+for people who have never used it. The link itself holds the appointment, nothing is stored on a server.
+Places, groups and settings stay on your device.
 
 ## Keyboard
 

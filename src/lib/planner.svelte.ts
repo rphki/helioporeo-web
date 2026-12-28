@@ -67,6 +67,13 @@ export class Planner {
     this.#start ??= this.#snap(Math.ceil);
   }
 
+  /** Shows an appointment from a link. The length is not remembered as the choice of the user. */
+  open(start: number, end: number) {
+    this.#start = start;
+    this.#hours = (end - start) / HOUR_MS;
+    this.#monthDay = null;
+  }
+
   /** Back to the current time. */
   reset() {
     this.#start = null;

@@ -16,7 +16,7 @@
   const MAX_LINK = 2000;
 
   let title = $state("");
-  let messages = $state<MessageKey[]>([]);
+  let message = $state<MessageKey | null>(null);
   let dialog = $state<HTMLDialogElement>();
 
   const appointment = $derived({
@@ -31,6 +31,8 @@
     ],
   });
   const text = $derived(appointmentText(appointment));
+  /** The long link is cut off, unless the user has to copy the text by hand. */
+  const preview = $derived(message === "share.copyFailed" ? text : text.replace(/(#[\w-]{12})[\w-]+/, "$1…"));
   const past = $derived(planner.at <= planner.now);
   /**
    * Phones offer their apps for a text. Not for the calendar file: Chrome refuses the type, although
@@ -41,25 +43,25 @@
   async function copy(done: MessageKey) {
     try {
       await navigator.clipboard.writeText(text);
-      messages = [done];
+      message = done;
     } catch {
-      messages = ["share.copyFailed"];
+      message = "share.copyFailed";
     }
   }
 
-  /** A link cannot attach files to an email. So the calendar file is saved, for the user to attach it. */
   async function mail() {
     const link = `mailto:?subject=${encodeURIComponent(appointment.title)}`;
-    const full = `${link}&body=${encodeURIComponent(text)}`;
-    messages = [];
-    if (full.length > MAX_LINK) await copy("share.mailCopied");
-    download(appointmentFile(appointment));
-    messages.push("share.mailFile");
-    location.href = full.length > MAX_LINK ? link : full;
+    // Letters outside of the Latin alphabet make the link much longer.
+    const full = [text, appointmentText(appointment, false)]
+      .map((body) => `${link}&body=${encodeURIComponent(body)}`)
+      .find((url) => url.length <= MAX_LINK);
+    message = null;
+    if (!full) await copy("share.mailCopied");
+    location.href = full ?? link;
   }
 
   async function share() {
-    messages = [];
+    message = null;
     try {
       await navigator.share({ title: appointment.title, text });
     } catch (error) {
@@ -90,7 +92,7 @@
     <DurationSlider id="appointment-hours" {planner} />
   </form>
   <h3>{t("share.preview")}</h3>
-  <pre>{text}</pre>
+  <pre>{preview}</pre>
   {#if past}
     <p>{t("share.past")}</p>
   {:else}
@@ -101,7 +103,7 @@
       {#if shareable}<button onclick={share}>{t("share.send")}</button>{/if}
     </div>
   {/if}
-  <p role="status">{messages.map((message) => t(message)).join(" ")}</p>
+  <p role="status">{message ? t(message) : ""}</p>
   <footer><button class="primary" onclick={() => dialog?.close()}>{t("dialog.done")}</button></footer>
 </Dialog>
 

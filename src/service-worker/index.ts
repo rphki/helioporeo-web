@@ -60,6 +60,8 @@ self.addEventListener("fetch", (event) => {
         // The files do not differ by request header, whatever the server says in "Vary".
         return (await cache.match(request, { ignoreVary: true })) ?? fetch(request);
       }
+      // The start pages of shared appointments only lead to the app. The browser keeps the part after "#".
+      if (/^[a-z]{2}\/$/.test(request.url.slice(APP.length).split("#")[0])) return Response.redirect(APP);
       // The page itself: network first, so an update shows up on the next start.
       try {
         const response = await fetch(request, { cache: "no-cache" });

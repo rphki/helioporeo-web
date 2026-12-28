@@ -1,17 +1,10 @@
 /** Text and calendar file of an appointment. */
+import { resolve } from "$app/paths";
 import { buildCalendarEvent, localDate } from "@rphki/datetime-utils";
+import { encodeAppointment, type Appointment } from "./appointmentLink.ts";
 import { formatDate, formatHours, formatOffset, formatTime } from "./format.ts";
-import { t } from "./i18n/index.ts";
+import { lang, t } from "./i18n/index.ts";
 import type { Place } from "./places.ts";
-
-export interface Appointment {
-  title: string;
-  /** UTC milliseconds */
-  start: number;
-  /** UTC milliseconds */
-  end: number;
-  places: Place[];
-}
 
 /** For example "Berlin: Do 14.1.27, 14:30–15:30 (UTC+1)". */
 function line({ start, end }: Appointment, { name, timeZone }: Place): string {
@@ -20,14 +13,25 @@ function line({ start, end }: Appointment, { name, timeZone }: Place): string {
   return `${name}: ${from}${until ? " – " : "–"}${until}${formatTime(end, timeZone)} (UTC${formatOffset(start, timeZone)})`;
 }
 
-export function appointmentText(appointment: Appointment): string {
+/**
+ * Opens the appointment in the app. The page of the language, written by scripts/share-pages.mjs, has the
+ * title and the picture that messengers show for the link.
+ */
+function appointmentLink(appointment: Appointment): string {
+  return `${location.origin}${resolve("/")}${lang}/#${encodeAppointment(appointment)}`;
+}
+
+/** `about` adds what Helioporeo is, with its website. */
+export function appointmentText(appointment: Appointment, about = true): string {
   const { title, start, end, places } = appointment;
   return [
     `${title} (${formatHours((end - start) / 3_600_000)})`,
     "",
     ...places.map((place) => line(appointment, place)),
     "",
-    t("share.footer"),
+    t("share.link"),
+    appointmentLink(appointment),
+    ...(about ? ["", t("share.about"), `https://helioporeo.app/${lang}/start.html`] : []),
   ].join("\n");
 }
 
