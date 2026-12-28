@@ -52,7 +52,7 @@
   async function mail() {
     const link = `mailto:?subject=${encodeURIComponent(appointment.title)}`;
     // Letters outside of the Latin alphabet make the link much longer.
-    const full = [text, appointmentText(appointment, ["privacy"]), appointmentText(appointment, [])]
+    const full = [text, appointmentText(appointment, false)]
       .map((body) => `${link}&body=${encodeURIComponent(body)}`)
       .find((url) => url.length <= MAX_LINK);
     message = null;

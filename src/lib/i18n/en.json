@@ -97,7 +97,6 @@
   "share.past": "This appointment starts in the past and cannot be shared.",
   "share.link": "This link opens the appointment in your browser, in the web app Helioporeo. It shows all places at a glance and has the file for your calendar. Nothing to install, no account.",
   "share.privacy": "The appointment is only in the link. It is not sent to any server or stored there.",
-  "share.about": "Helioporeo helps you find a good time across time zones. More about the app:",
   "shared.title": "Shared appointment",
   "shared.home": "Where you are",
   "shared.places": "In the other places",

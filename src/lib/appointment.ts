@@ -21,20 +21,16 @@ function appointmentLink(appointment: Appointment): string {
   return `${location.origin}${resolve("/")}${lang}/#${encodeAppointment(appointment)}`;
 }
 
-/**
- * `notes` are the additions around the link: that no data leaves the device ("privacy"), and what
- * Helioporeo is, with its website ("about").
- */
-export function appointmentText(appointment: Appointment, notes = ["privacy", "about"]): string {
+/** With `privacy`, it also says that no data leaves the device. */
+export function appointmentText(appointment: Appointment, privacy = true): string {
   const { title, start, end, places } = appointment;
   return [
     `${title} (${formatHours((end - start) / 3_600_000)})`,
     "",
     ...places.map((place) => line(appointment, place)),
     "",
-    notes.includes("privacy") ? `${t("share.link")} ${t("share.privacy")}` : t("share.link"),
+    privacy ? `${t("share.link")} ${t("share.privacy")}` : t("share.link"),
     appointmentLink(appointment),
-    ...(notes.includes("about") ? ["", t("share.about"), `https://helioporeo.app/${lang}/start.html`] : []),
   ].join("\n");
 }
 
