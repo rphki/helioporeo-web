@@ -57,6 +57,15 @@ button.primary {
   color: var(--on-accent);
   background: var(--accent);
 }
+/* More noticeable than the others, without a filled area. */
+button.outlined {
+  border-color: var(--accent);
+  background: var(--bg);
+}
+button.outlined svg {
+  width: 18px;
+  fill: var(--accent);
+}
 button:disabled {
   opacity: 0.6;
 }

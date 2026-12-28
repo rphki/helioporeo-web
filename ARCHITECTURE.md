@@ -10,6 +10,7 @@ browser.
 | `src/routes/+page.svelte` | The page, the current time and the keyboard |
 | `src/lib/planner.svelte.ts` | The time that the app shows: the current one or a planned appointment |
 | `src/lib/Board.svelte` | Home place and groups on a grid, marks across all bars, planning by dragging |
+| `src/lib/TimeMarks.svelte` | Needle and planned time across several bars |
 | `src/lib/Controls.svelte` | Buttons for days and months, slider for the duration |
 | `src/lib/PlaceRow.svelte`, `SunBar.svelte` | One place: flag, date and time, the day as a bar |
 | `src/lib/tips.svelte.ts`, `TipCard.svelte` | Tooltips with keys, attached with `tip()`. Each one stays away once the user has understood it, the settings turn all of them off. |

@@ -53,7 +53,7 @@
 {/snippet}
 
 {#if planner.end !== null}
-  <button class="share" {@attach tip({ id: "share", title: t("share.title"), text: t("tip.share") })} onclick={onshare}>
+  <button class="share outlined" {@attach tip({ id: "share", title: t("share.title"), text: t("tip.share") })} onclick={onshare}>
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d={ICONS.share} /></svg>
     {t("share.title")}
   </button>
@@ -94,7 +94,6 @@
     width: 44px;
     height: 44px;
     padding: 0;
-    border-color: var(--bg);
     border-radius: 12px;
     touch-action: manipulation;
     user-select: none;
@@ -107,16 +106,10 @@
     width: auto;
     margin: 0 auto 12px;
     padding: 0 16px;
-    border-color: var(--accent);
-    background: var(--bg);
   }
-  svg {
+  .buttons svg {
     width: 20px;
     fill: currentColor;
-  }
-  .share svg {
-    width: 18px;
-    fill: var(--accent);
   }
   .open {
     width: auto;

@@ -6,10 +6,12 @@
   import { download } from "./download.ts";
   import { formatHours } from "./format.ts";
   import { t } from "./i18n/index.ts";
+  import { ICONS } from "./icons.ts";
   import type { Library } from "./library.svelte.ts";
   import PlaceRow from "./PlaceRow.svelte";
-  import { samePlace } from "./places.ts";
+  import type { Place } from "./places.ts";
   import type { Planner } from "./planner.svelte.ts";
+  import TimeMarks from "./TimeMarks.svelte";
 
   let { appointment, planner, library, onclose }: {
     /** Null if the link cannot be read. */
@@ -21,7 +23,9 @@
 
   let dialog = $state<HTMLDialogElement>();
   let saved = $state(false);
-  const others = $derived(appointment?.places.filter((place) => !samePlace(place, library.home)) ?? []);
+  // Positions may differ a little, depending on where the place was chosen.
+  const isHome = ({ name, timeZone }: Place) => name === library.home.name && timeZone === library.home.timeZone;
+  const others = $derived(appointment?.places.filter((place) => !isHome(place)) ?? []);
 
   function saveFile(content: Appointment) {
     download(appointmentFile(content));
@@ -39,24 +43,28 @@
     <p class="kind">{t("shared.title")}</p>
     <h2>{appointment.title} <span>({formatHours(planner.hours)})</span></h2>
     <h3>{t("shared.home")}</h3>
-    <div class="rows"><PlaceRow place={library.home} {planner} /></div>
-    {#if others.length}
-      <h3>{t("shared.places")}</h3>
-      <div class="rows">
+    <div class="rows">
+      <PlaceRow place={library.home} {planner} />
+      {#if others.length}
+        <h3>{t("shared.places")}</h3>
         {#each others as place (place)}<PlaceRow {place} {planner} />{/each}
-      </div>
-    {/if}
+      {/if}
+      <div class="marks"><TimeMarks {planner} /></div>
+    </div>
     {#if appointment.end <= planner.now}<p>{t("shared.past")}</p>{/if}
     <div class="buttons">
-      <button onclick={() => saveFile(appointment)}>{t("share.file")}</button>
+      <button class="outlined" onclick={() => saveFile(appointment)}>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d={ICONS.calendar} /></svg>
+        {t("shared.calendar")}
+      </button>
+      <p role="status">{saved ? t("shared.saved") : ""}</p>
       <button onclick={() => saveGroup(appointment)}>{t("shared.group")}</button>
     </div>
-    <p role="status">{saved ? t("shared.saved") : ""}</p>
   {:else}
     <h2>{t("shared.title")}</h2>
     <p>{t("shared.invalid")}</p>
   {/if}
-  <footer><button class="primary" onclick={() => dialog?.close()}>{t("dialog.done")}</button></footer>
+  <footer><button onclick={() => dialog?.close()}>{t("dialog.done")}</button></footer>
 </Dialog>
 
 <style>
@@ -78,7 +86,20 @@
   }
   /* The bars only show the time here. */
   .rows {
+    position: relative;
     margin: 0 -12px;
+  }
+  .rows h3 {
+    position: relative;
+    z-index: 2;
+    margin: 12px 12px 0;
+  }
+  /* As wide as the bars. The first bar begins below its text. */
+  .marks {
+    position: absolute;
+    z-index: 1;
+    inset: 28px 12px 0;
+    pointer-events: none;
   }
   .rows :global(.bar) {
     cursor: default;
@@ -86,11 +107,24 @@
   }
   .buttons {
     display: grid;
-    grid-template-columns: 1fr 1fr;
     gap: 8px;
     margin-top: 12px;
   }
   .buttons button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     min-height: 44px;
+  }
+  .buttons .outlined {
+    min-height: 52px;
+    font-weight: 600;
+  }
+  .buttons p {
+    margin: 0;
+  }
+  .buttons p:empty {
+    display: none;
   }
 </style>
