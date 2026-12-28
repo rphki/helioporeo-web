@@ -141,7 +141,7 @@
   "intro.plan.title": "Planejar um horário",
   "intro.plan.body": "O ponteiro vermelho mostra a hora atual, o mesmo momento em todos os locais. Arraste-o pela barra para planejar outro horário.",
   "intro.shared.title": "Encontrar um horário comum",
-  "intro.shared.body": "As linhas verdes mostram das 8 às 21 h, a parte clara das 9 às 17 h. Na área destacada, são entre 8 e 21 h em todos os locais, um bom momento para conversar.",
+  "intro.shared.body": "As linhas verdes mostram das 8 às 21 h, a parte escura das 9 às 17 h. Na área destacada, são entre 8 e 21 h em todos os locais, um bom momento para conversar.",
   "intro.date.title": "Mudar a data",
   "intro.date.body": "As setas simples mudam o dia, as duplas o mês. Mantenha-as pressionadas para ir mais rápido.",
   "intro.now.title": "Voltar para agora",

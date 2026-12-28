@@ -141,7 +141,7 @@
   "intro.plan.title": "Pianificare un orario",
   "intro.plan.body": "La lancetta rossa mostra l'ora attuale, lo stesso momento in tutti i luoghi. Trascinala sulla barra per pianificare un altro orario.",
   "intro.shared.title": "Trovare un orario comune",
-  "intro.shared.body": "Le linee verdi mostrano le ore 8–21, la parte chiara le ore 9–17. Nell'area evidenziata sono ovunque tra le 8 e le 21, un buon momento per una chiamata.",
+  "intro.shared.body": "Le linee verdi mostrano le ore 8–21, la parte scura le ore 9–17. Nell'area evidenziata sono ovunque tra le 8 e le 21, un buon momento per una chiamata.",
   "intro.date.title": "Cambiare data",
   "intro.date.body": "Le frecce singole cambiano giorno, quelle doppie mese. Tienile premute per andare più veloce.",
   "intro.now.title": "Tornare a adesso",

@@ -56,11 +56,11 @@
   }
   /* Office hours lie within the phone hours, so one line separates both from the colors of the sky. */
   .phone {
-    background: green;
+    background: lightgreen;
     outline: 1px solid #fff;
   }
   .office {
-    background: lightgreen;
+    background: green;
   }
   b {
     position: absolute;

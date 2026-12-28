@@ -49,8 +49,8 @@
   <svg x="0" {y} width="280" height="30" viewBox="0 0 280 30">
     <rect width="280" height="24" fill={COLORS.night} />
     {#each DAY as [color, width], i (i)}<rect x={left(i) + shift} {width} height="24" fill={color} />{/each}
-    <rect x={76 + shift} y="22" width="150" height="8" rx="2" fill="green" />
-    <rect x={88 + shift} y="22" width="92" height="8" rx="2" fill="lightgreen" />
+    <rect x={76 + shift} y="22" width="150" height="8" rx="2" fill="lightgreen" />
+    <rect x={88 + shift} y="22" width="92" height="8" rx="2" fill="green" />
   </svg>
 {/snippet}
 

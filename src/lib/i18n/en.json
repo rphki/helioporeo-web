@@ -141,7 +141,7 @@
   "intro.plan.title": "Plan a time",
   "intro.plan.body": "The red needle shows the current time, the same moment in all places. Drag it along a bar to plan another time.",
   "intro.shared.title": "Find a shared time",
-  "intro.shared.body": "The green lines show 8 to 21 h, the light part 9 to 17 h. In the highlighted area it is between 8 and 21 h everywhere, a good time for a call.",
+  "intro.shared.body": "The green lines show 8 to 21 h, the dark part 9 to 17 h. In the highlighted area it is between 8 and 21 h everywhere, a good time for a call.",
   "intro.date.title": "Change the date",
   "intro.date.body": "The single arrows move by days, the double ones by months. Hold them to move faster.",
   "intro.now.title": "Back to now",
