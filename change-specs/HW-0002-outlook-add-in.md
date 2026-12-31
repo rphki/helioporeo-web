@@ -59,9 +59,7 @@ Browsers keep the storage of a page inside Outlook separate from the same page i
 
 To check: whether they can be stored in the mailbox instead, so that they are the same on every computer.
 
-### Later: groups on a server
-
-Idea by Raphael (2026-12-31), not planned now: an optional service with a server that keeps the groups in sync between web app, mobile app and Outlook. Then they would be in the add-in right away. It would need accounts, a server and its own spec. Without it everything keeps working as described here, on the device only.
+The add-in works without a Helioporeo account.
 
 ## Privacy
 
