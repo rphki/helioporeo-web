@@ -20,6 +20,10 @@ Helioporeo becomes a new mobile app. The web app is packaged with Capacitor: sam
 - The new app does not build on the React Native code.
 - It lives in this repository, in `mobile/`.
 - Widget: a chosen group, bars, the needle always at the current time. It only shows, it plans nothing.
+- Appointments go directly into the calendar of the phone, where other people can be invited.
+- The bars show the user's own calendar appointments, only as busy time.
+- Reminders are not important.
+- Groups can move between devices, web and app. The old Android app gets an export as its last feature.
 
 Raphael leans towards Apple first: TestFlight, widget, release, then Android. This spec follows that order.
 
@@ -56,7 +60,8 @@ helioporeo-web/
 | --- | --- | --- |
 | Home place, groups, settings | `localStorage` | Native storage. The system may clear `localStorage` in an app when space runs low. Loaded before the page starts, so `load` stays synchronous |
 | Share text | Share menu or copying | Native share menu |
-| Calendar file, backup | Download | Native share menu with a file |
+| Appointment | Calendar file | Entry in the calendar of the phone, see below. The file stays available |
+| Backup | Download | Native share menu with a file |
 | Restore a backup | File picker | File picker, to be tested on the device |
 | Location | Browser | Native permission with an explanation |
 | Service worker, hint about new versions | Yes | No, the store does that |
@@ -64,7 +69,31 @@ helioporeo-web/
 | Address in shared links and "recommend" | Own address | Fixed: `https://web.helioporeo.app` |
 | Back button (Android) | Browser | Closes the open dialog first |
 
-Shared links open the web app as they do today. That they open the installed app instead is a later step, because it needs files on `web.helioporeo.app` for Apple and Google.
+Shared links open the installed app, otherwise the web app as today. This needs one file each for Apple and Google on `web.helioporeo.app`.
+
+## Moving groups between devices
+
+- **Everything:** the backup file, same format in the web app, the new app and the export of the old app. Opening it replaces everything, as today.
+- **One group:** a link and a QR code. The link contains the group after "#", like a shared appointment, so nothing reaches a server. Opening it adds the group to the existing ones after a confirmation. If the group is too big for a QR code, only the link is offered.
+- The web app gets this too, and it can be built before the mobile app.
+- No automatic synchronisation: it would need accounts and a server.
+
+## Calendar
+
+### Entering an appointment
+
+- The app opens the entry form of the system with title, start, end and the times of all places in the notes. The user chooses the calendar, invites people there and saves.
+- Needs no access to the calendar on iPhone (iOS 17 or newer) and Android.
+- The invitations are sent by the calendar account of the user, not by Helioporeo. Whether inviting is possible depends on this account.
+
+### Busy times on the bars
+
+- Off by default. Switching it on explains the purpose and asks for access.
+- The bar of the home place shows a calm mark where the user is busy, for the displayed day. The look needs a draft.
+- Only start and end are used. Title, place and guests are never shown or stored. All-day appointments, declined ones and those marked as free do not count.
+- The user can choose which calendars count.
+- iPhone and Android only offer access to complete appointments, on iPhone even only together with the right to change them. The app says so openly and never changes anything.
+- Nothing leaves the device. Backup, links and widget do not contain busy times.
 
 ## Widget
 
@@ -81,12 +110,14 @@ Shared links open the web app as they do today. That they open the installed app
 
 Each step ends with something Raphael can try.
 
+0. **Web app:** link and QR code for one group. Independent of the rest.
 1. **Platform layer.** `src/lib/platform/`, with the web app unchanged for its users.
 2. **iPhone app on Raphael's own iPhone.** Capacitor project, storage, sharing, location, safe areas, dark mode.
 3. **TestFlight, internal.** Up to 100 testers from the own account, no review by Apple.
-4. **Widget.** A draft of the look first, then the implementation, then TestFlight again.
-5. **App Store.** Texts, screenshots, privacy details, review.
-6. **Android.** Same app, widget in Kotlin, test on a real device, update of `app.helioporeo` in Google Play.
+4. **Calendar.** Entering appointments, then busy times with a draft of the look.
+5. **Widget.** A draft of the look first, then the implementation, then TestFlight again.
+6. **App Store.** Texts, screenshots, privacy details, review.
+7. **Android.** Same app, widget in Kotlin, test on a real device, update of `app.helioporeo` in Google Play.
 
 ## What is needed
 
@@ -97,15 +128,15 @@ Each step ends with something Raphael can try.
 
 ## Risks
 
-- **Review by Apple:** guideline 4.2 demands more than a repackaged website. In favour: works offline, no server, real use, widget. That is why the widget comes before the submission. There is no guarantee.
+- **Review by Apple:** guideline 4.2 demands more than a repackaged website. In favour: works offline, no server, real use, calendar, widget. That is why these come before the submission. There is no guarantee.
 - **Two widgets:** iPhone and Android each need their own code. The shared data format keeps both small.
-- **Android waits longer.** Its users keep the old app until step 6.
+- **Android waits longer.** Its users keep the old app until step 7.
 
 ## Not included
 
 - Planning appointments in the widget
-- Carrying over the groups of users of the old Android app
-- Notifications, accounts, synchronisation, purchases
+- Carrying over the groups of the old Android app automatically: its users export them and open the file
+- Reminders, accounts, synchronisation, purchases
 - iPad layouts beyond what the web app already offers
 - Apple Watch, lock screen widget
 
@@ -116,6 +147,9 @@ Each step ends with something Raphael can try.
 - Groups survive a restart and an update of the app.
 - Sharing, calendar file, backup, restoring and location work on a real iPhone.
 - Bars and needle in the widget match the app for the same time, also on days with a clock change, across the date line and in polar regions.
+- A backup of the web app opens in the mobile app and the other way round.
+- A group from a QR code is added without changing existing groups.
+- An appointment can be entered without access to the calendar. Without access everything except the busy times works.
 - The widget follows a changed group after the app was open.
 - `npm run check`, `npm test` and `npm run build` pass. The new calculation for the widget has tests.
 - ARCHITECTURE.md and README.md describe the new structure.
