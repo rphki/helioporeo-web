@@ -4,7 +4,7 @@
 ide: webstorm
 projects:
   - name: Helioporeo Web
-    page: apps
+    page: web-apps
     command: npm run dev
     port: 8105
     online: https://web.helioporeo.app
