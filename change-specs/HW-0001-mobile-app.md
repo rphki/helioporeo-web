@@ -76,7 +76,7 @@ Shared links open the installed app, otherwise the web app as today. This needs 
 - **Everything:** the backup file, same format in the web app, the new app and the export of the old app. Opening it replaces everything, as today.
 - **One group:** a link and a QR code. The link contains the group after "#", like a shared appointment, so nothing reaches a server. Opening it adds the group to the existing ones after a confirmation. If the group is too big for a QR code, only the link is offered.
 - The web app gets this too, and it can be built before the mobile app.
-- No automatic synchronisation: it would need accounts and a server.
+- No automatic synchronisation: it would need accounts and a server. It is an idea for later, see [HW-0002](HW-0002-outlook-add-in.md#later-groups-on-a-server).
 
 ## Calendar
 
