@@ -139,6 +139,7 @@ Each step ends with something Raphael can try.
 - Reminders, accounts, synchronisation, purchases
 - iPad layouts beyond what the web app already offers
 - Apple Watch, lock screen widget
+- Planning from inside a calendar, see [HW-0002](HW-0002-outlook-add-in.md)
 
 ## Acceptance criteria
 
