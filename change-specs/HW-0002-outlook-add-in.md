@@ -14,7 +14,7 @@ While creating an appointment in Outlook, the user opens Helioporeo next to it, 
 | | Start in Helioporeo | Start in the calendar |
 | --- | --- | --- |
 | Way | Find the time, enter it in the calendar, invite people there | Create the appointment, open Helioporeo next to it, take over the time |
-| Where | Mobile app, see [HW-0001](HW-0001-mobile-app.md). Web app with a calendar file, as today | Outlook on a computer, this spec |
+| Where | Mobile app, see [HW-0005](HW-0005-calendar-entry.md). Web app with a calendar file, as today | Outlook on a computer, this spec |
 
 ## Decisions (Raphael, 2026-12-31)
 
@@ -55,7 +55,7 @@ Google Calendar and Apple Calendar are not part of this. Google documents no way
 
 ## Places and groups
 
-Browsers keep the storage of a page inside Outlook separate from the same page in a tab. So the add-in does not see the groups of the web app. They come over with the backup file or with the link for one group from HW-0001. Afterwards the add-in remembers them.
+Browsers keep the storage of a page inside Outlook separate from the same page in a tab. So the add-in does not see the groups of the web app. They come over with the backup file or with the link for one group, see [HW-0003](HW-0003-share-group.md). Afterwards the add-in remembers them.
 
 To check: whether they can be stored in the mailbox instead, so that they are the same on every computer.
 

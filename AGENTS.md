@@ -4,7 +4,7 @@
 | --- | --- |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | You change code: code map and invariants. |
 | [README.md](README.md) | You need setup or commands. |
-| [change-specs/](change-specs) | You plan or build a larger change. One file `HW-NNNN-<topic>.md` each, `status` in the front matter: `proposed`, `accepted`, `implemented` or `rejected`. |
+| [change-specs/](change-specs/README.md) | You plan or build a larger change. One file `HW-NNNN-<topic>.md` each, `status` in the front matter: `proposed`, `accepted`, `implemented` or `rejected`. |
 
 ## Rules
 
